@@ -36,6 +36,11 @@ DEFAULTS = {
         "{hermes_home}/memories",
         "{hermes_home}/skills",
         "{hermes_home}/cron",
+        # Per-user and shared-project memory, and their frozen prompt copies
+        # (mintbot memory_scope, since mintbot 01c2dd5).
+        "{hermes_home}/mintbot/memory_prompts",
+        "/var/lib/mintbot-agent/multiuser/memories",
+        "/var/lib/mintbot-agent/projects/memories",
         "/root/projects",
         "/root/mintbot-users",
         "/var/lib/mintbot-agent/uploads",
