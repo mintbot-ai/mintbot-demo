@@ -136,6 +136,8 @@ def test_installed_plugin_registers_both_hooks(life):
 
     module.register(Ctx())
     assert set(hooks) == {"pre_tool_call", "pre_llm_call"}
+    assert hooks["pre_tool_call"](tool_name="set_model", args={}) is None
+    (tmp / "state" / "config.json").write_text(json.dumps({"blocked_tools": ["set_model"]}))
     assert hooks["pre_tool_call"](tool_name="set_model", args={})["action"] == "block"
     assert "[mintbot demo]" in hooks["pre_llm_call"](session_id="s")["context"]
     assert (tmp / "state" / "activity").exists()

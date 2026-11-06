@@ -13,22 +13,12 @@ from pathlib import Path
 
 CONFIG_NAME = "config.json"
 
-# Tools that act outside this throwaway machine or change who may use it.
-# A visitor gets everything else.
-DEFAULT_BLOCKED_TOOLS = (
-    "invite_user",          # a co-user would outlive the reset
-    "install_extension",    # third-party code with its own reach
-    "uninstall_extension",
-    "send_feedback",        # anonymous visitors would spam the team inbox
-    "set_model",            # restarts the agent mid-demo for the next visitor
-    "set_agent_name",       # the name is the panel record, not reset with the machine
-    "update_persona",
-    "manage_connections",   # OAuth to the visitor's real accounts
-    "browser_vault",        # saved credentials
-    "cronjob",              # background jobs spend credit after the visitor left
-    "cronjob_manage",
-    "wallclock_job",
-)
+# The demo is there to show everything the agent can do, so no tool is off by
+# default. Removing the demo itself is owner-only through the manifest's
+# "management": {"removal": "owner"}, which the host enforces in the panel,
+# the local API and the agent's own uninstall_extension tool. The operator
+# can still switch tools off here.
+DEFAULT_BLOCKED_TOOLS = ()
 
 DEFAULTS = {
     # Reset this many minutes after the last turn ...

@@ -6,15 +6,25 @@ once they are done the machine is put back exactly as it was.
 
 ## What it does
 
-- **Tool guard** (Hermes `pre_tool_call` hook). Blocks the tools a public demo
-  must not offer: `invite_user`, `install_extension`, `uninstall_extension`,
-  `send_feedback`, `set_model`, `set_agent_name`, `update_persona`,
-  `manage_connections`, `browser_vault`, `cronjob`, `cronjob_manage`,
-  `wallclock_job`. The agent gets a message it can relay to the visitor.
+- **Everything works.** The demo is there to show what a mintbot agent can
+  do, so no tool is switched off. The operator can still list tools in
+  `config.json` `blocked_tools` (Hermes `pre_tool_call` hook).
+- **Only the owner can remove the demo.** The manifest declares
+  `"management": {"removal": "owner"}`; the mintbot host then hides Remove
+  and switch-off from co-users in the panel, refuses them in the local API,
+  and the agent's `uninstall_extension` tool refuses on a co-user's turn.
+  (Someone with a shell can still delete files; this closes the UI path.)
+- **Welcome screen.** `provides.welcome` (audience `co-users`, in en, et, ru,
+  de): play freely, but every visitor shares this one agent and can see the
+  others' chats, so share nothing private, and no mischief. Shown once per
+  browser, in the panel's language.
+- **Visitor's language.** A sign-in link `/login?lang=<code>` (e.g. from the
+  mintbot.ai "Try it" button, carrying the homepage language) opens the panel
+  in that language and saves it as the visitor's own preference.
 - **Demo note** (Hermes `pre_llm_call` hook). Every turn the agent is told it
-  is a resettable demo, must not accept real secrets, and should point people
-  who want to keep an agent to mintbot.ai. The note's text is fixed per
-  config, so it does not break the prompt cache.
+  is a shared, resettable demo, must not accept real secrets, refuses abuse,
+  and points people who want their own agent to mintbot.ai. The note's text is
+  fixed per config, so it does not break the prompt cache.
 - **Reset**. A snapshot of the demo state is taken once. A systemd timer checks
   every two minutes; when a visitor has been quiet for `idle_minutes` (20), or
   `max_minutes` (120) after their first turn, the Hermes gateway is stopped

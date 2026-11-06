@@ -1,15 +1,15 @@
 """What the demo changes inside Hermes: two hooks, no tools of its own.
 
-* ``pre_tool_call`` blocks the configured tools with a message the agent can
-  relay to the visitor.
+* ``pre_tool_call`` blocks the tools the operator lists in config.json (none
+  by default: the demo shows everything) with a message the agent can relay.
+  Removing the demo is not handled here -- the manifest's owner-only removal
+  is enforced by the host.
 * ``pre_llm_call`` records that a visitor is active (the reset timer reads
   the markers) and adds a fixed demo note to the turn's context. The note's
   bytes depend only on config.json, so it does not cost the prompt cache.
 
 Both hooks fail open on their own errors: a broken demo must not take the
-agent down with it. A broken config.json is the one exception for the tool
-hook -- it blocks every tool on the list it can no longer read, by falling
-back to the defaults, never to an empty list.
+agent down with it. A broken config.json falls back to the defaults.
 
 Standard library only: this file is copied into the Hermes plugin.
 """
@@ -31,14 +31,17 @@ BLOCKED = ("The tool {tool} is switched off on this mintbot demo agent. Tell the
            "plainly that it is not available in the demo, and that their own agent at "
            "{signup} can do it.")
 
-NOTE = ("[mintbot demo] This agent is a public demo machine shared by anonymous visitors. "
-        "Everything made here (chats, files, memory, skills) is erased automatically "
-        "{idle} minutes after the visitor goes quiet, and at the latest {max} minutes after "
-        "they started. Say so when the visitor wants to keep or come back to something; "
-        "never promise that work will persist. Never ask for or accept real passwords, "
-        "payment cards, API keys or other personal secrets -- if the visitor offers one, "
-        "tell them not to share it on a demo. Switched off in the demo: {tools}. A visitor "
-        "who wants an agent of their own is pointed to {signup}.")
+NOTE = ("[mintbot demo] This agent is a public demo machine: every visitor signs in as a "
+        "co-user of this one agent, so visitors can see each other's chats, files and "
+        "memory. Show what you can do -- every tool is available, use them freely. "
+        "Everything made here is erased automatically {idle} minutes after the visitors go "
+        "quiet, and at the latest {max} minutes after the first one started; say so when "
+        "someone wants to keep or come back to something, and never promise that work will "
+        "persist. Never ask for or accept real passwords, payment cards, API keys or other "
+        "private data -- if a visitor offers one, remind them that other visitors can see "
+        "it. Refuse abuse (spam, attacks on other systems, illegal content, breaking the "
+        "demo for others). A visitor who wants an agent of their own is pointed to {signup}."
+        "{blocked}")
 
 
 class Guard:
@@ -77,10 +80,12 @@ class Guard:
         try:
             self.mark_activity()
             config = self.config()
+            blocked = sorted(config["blocked_tools"])
             return {"context": NOTE.format(
                 idle=config["idle_minutes"], max=config["max_minutes"],
-                tools=", ".join(sorted(config["blocked_tools"])) or "nothing",
-                signup=config["signup_url"])}
+                signup=config["signup_url"],
+                blocked=(" Except, switched off by the operator: " + ", ".join(blocked) + ".")
+                if blocked else "")}
         except Exception:  # noqa: BLE001 -- see the module docstring
             _log.warning("mintbot-demo: turn note failed", exc_info=True)
             return None

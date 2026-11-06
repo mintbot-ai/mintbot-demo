@@ -55,6 +55,25 @@ def test_versions_agree():
     assert f"/v{version}/mintbot-demo-{version}.tar.gz" in manifest["release"]["artifact"]["url"]
 
 
+def test_manifest_reserves_removal_to_the_owner():
+    manifest = json.loads((ROOT / "agent-extension.json").read_text())
+    assert manifest["management"] == {"removal": "owner"}
+
+
+def test_welcome_fits_the_host_limits():
+    """The same limits as mintbot's axp_host_extras.validate_welcome."""
+    welcome = json.loads((ROOT / "agent-extension.json").read_text())["provides"]["welcome"]
+    assert welcome["audience"] == "co-users"
+    assert {"et", "ru", "de"} <= set(welcome["localized"])
+    for texts in [welcome, *welcome["localized"].values()]:
+        assert set(texts) >= {"title", "body", "button"}
+        assert len(texts["title"]) <= 80 and len(texts["body"]) <= 2000
+        assert len(texts["button"]) <= 40
+        for field in ("title", "button"):
+            assert not any(ord(c) < 32 for c in texts[field])
+        assert not any(ord(c) < 32 and c != "\n" for c in texts["body"])
+
+
 def test_manifest_declares_no_network():
     manifest = json.loads((ROOT / "agent-extension.json").read_text())
     assert manifest["permissions"]["network_egress"] == []

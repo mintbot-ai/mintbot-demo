@@ -6,7 +6,7 @@
     "name": "mintbot-demo",
     "version": "0.1.0",
     "display_name": "mintbot Demo",
-    "description": "Turns this agent into a public demo machine: risky tools off, and everything a visitor made is reset after they leave.",
+    "description": "Turns this agent into a public demo machine: visitors try everything, and once they are done the machine is put back as it was.",
     "author": "mintbot.ai",
     "license": "MIT",
     "homepage": "https://github.com/mintbot-ai/mintbot-demo"
@@ -16,12 +16,12 @@
       {
         "name": "demo-tool-guard",
         "event": "pre_tool_call",
-        "summary": "Blocks the tools a public demo must not offer (invites, extensions, feedback, model switch, background jobs, connected accounts)."
+        "summary": "Blocks only the tools the operator lists in config.json (none by default: the demo shows everything)."
       },
       {
         "name": "demo-turn-note",
         "event": "pre_llm_call",
-        "summary": "Tells the agent it is a resettable demo machine and records visitor activity for the reset timer."
+        "summary": "Tells the agent it is a shared, resettable demo machine and records visitor activity for the reset timer."
       }
     ],
     "cron": [
@@ -30,7 +30,30 @@
         "schedule": "*/2 * * * *",
         "summary": "Restores the demo snapshot once the visitor has been quiet for idle_minutes, or max_minutes after they started."
       }
-    ]
+    ],
+    "welcome": {
+      "title": "Welcome to the mintbot demo",
+      "body": "This is a real mintbot AI agent with its own server. Go ahead and play: ask it to research, write code, build a website, automate something, use the terminal. Everything works.\n\nBefore you start:\n- Every demo visitor uses this same agent. Other visitors can see your chats, files and everything you ask.\n- Do not share anything private here: no passwords, card numbers, API keys or personal data.\n- The demo is reset automatically. Everything made here is erased soon after you leave.\n- No mischief: no spam, no attacks on other systems, no illegal content, and do not break the demo for others.\n\nWant an agent of your own that keeps your work private? Get one at mintbot.ai.",
+      "button": "Got it, let's go",
+      "audience": "co-users",
+      "localized": {
+        "et": {
+          "title": "Tere tulemast mintboti demosse",
+          "body": "See on päris mintboti AI-agent oma serveriga. Proovi julgelt: lase tal uurida, koodi kirjutada, veebileht teha, midagi automatiseerida või terminalis toimetada. Kõik töötab.\n\nEnne kui alustad:\n- Kõik demo külastajad kasutavad sama agenti. Teised külastajad näevad sinu vestlusi, faile ja kõike, mida küsid.\n- Ära pane siia midagi privaatset: ei paroole, kaardinumbreid, API-võtmeid ega isikuandmeid.\n- Demo lähtestatakse automaatselt. Kõik siin tehtu kustub varsti pärast sinu lahkumist.\n- Jama ei tohi korraldada: ei spämmi, ei rünnakuid teiste süsteemide vastu, ei ebaseaduslikku sisu ega demo lõhkumist teistele.\n\nTahad oma agenti, kus sinu töö jääb privaatseks? Saad selle mintbot.ai lehelt.",
+          "button": "Selge, alustame"
+        },
+        "ru": {
+          "title": "Добро пожаловать в демо mintbot",
+          "body": "Это настоящий ИИ-агент mintbot со своим сервером. Пробуйте смело: просите его искать информацию, писать код, сделать сайт, что-то автоматизировать или поработать в терминале. Всё работает.\n\nПрежде чем начать:\n- Все посетители демо пользуются одним и тем же агентом. Другие посетители видят ваши чаты, файлы и всё, о чём вы просите.\n- Не делитесь здесь ничем личным: никаких паролей, номеров карт, API-ключей и персональных данных.\n- Демо сбрасывается автоматически. Всё созданное здесь удаляется вскоре после вашего ухода.\n- Без хулиганства: никакого спама, атак на другие системы, незаконного контента, и не ломайте демо для других.\n\nХотите собственного агента, где ваша работа останется приватной? Его можно получить на mintbot.ai.",
+          "button": "Понятно, начнём"
+        },
+        "de": {
+          "title": "Willkommen zur mintbot-Demo",
+          "body": "Das ist ein echter mintbot-KI-Agent mit eigenem Server. Probier ruhig alles aus: Lass ihn recherchieren, Code schreiben, eine Website bauen, etwas automatisieren oder im Terminal arbeiten. Alles funktioniert.\n\nBevor du anfängst:\n- Alle Demo-Besucher nutzen denselben Agenten. Andere Besucher sehen deine Chats, Dateien und alles, was du fragst.\n- Teile hier nichts Privates: keine Passwörter, Kartennummern, API-Schlüssel oder persönlichen Daten.\n- Die Demo wird automatisch zurückgesetzt. Alles, was hier entsteht, wird bald nach deinem Besuch gelöscht.\n- Kein Unfug: kein Spam, keine Angriffe auf andere Systeme, keine illegalen Inhalte, und mach die Demo nicht für andere kaputt.\n\nDu möchtest einen eigenen Agenten, bei dem deine Arbeit privat bleibt? Den gibt es auf mintbot.ai.",
+          "button": "Verstanden, los geht’s"
+        }
+      }
+    }
   },
   "permissions": {
     "root": true,
@@ -86,5 +109,8 @@
         "uninstall": "uninstall.sh"
       }
     }
-  ]
+  ],
+  "management": {
+    "removal": "owner"
+  }
 }
