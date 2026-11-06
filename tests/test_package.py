@@ -64,6 +64,7 @@ def test_welcome_fits_the_host_limits():
     """The same limits as mintbot's axp_host_extras.validate_welcome."""
     welcome = json.loads((ROOT / "agent-extension.json").read_text())["provides"]["welcome"]
     assert welcome["audience"] == "co-users"
+    assert welcome["actions"] == ["telegram"]
     assert {"et", "ru", "de"} <= set(welcome["localized"])
     for texts in [welcome, *welcome["localized"].values()]:
         assert set(texts) >= {"title", "body", "button"}
