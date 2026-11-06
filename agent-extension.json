@@ -1,0 +1,90 @@
+{
+  "spec_version": "0.5",
+  "kind": "agent-extension",
+  "identity": {
+    "publisher": "mintbot.ai",
+    "name": "mintbot-demo",
+    "version": "0.1.0",
+    "display_name": "mintbot Demo",
+    "description": "Turns this agent into a public demo machine: risky tools off, and everything a visitor made is reset after they leave.",
+    "author": "mintbot.ai",
+    "license": "MIT",
+    "homepage": "https://github.com/mintbot-ai/mintbot-demo"
+  },
+  "provides": {
+    "hooks": [
+      {
+        "name": "demo-tool-guard",
+        "event": "pre_tool_call",
+        "summary": "Blocks the tools a public demo must not offer (invites, extensions, feedback, model switch, background jobs, connected accounts)."
+      },
+      {
+        "name": "demo-turn-note",
+        "event": "pre_llm_call",
+        "summary": "Tells the agent it is a resettable demo machine and records visitor activity for the reset timer."
+      }
+    ],
+    "cron": [
+      {
+        "name": "demo-reset",
+        "schedule": "*/2 * * * *",
+        "summary": "Restores the demo snapshot once the visitor has been quiet for idle_minutes, or max_minutes after they started."
+      }
+    ]
+  },
+  "permissions": {
+    "root": true,
+    "filesystem": [
+      "state:rw",
+      "system:rw",
+      "config:rw",
+      "hermes:plugins:rw",
+      "workspace:rw"
+    ],
+    "network_egress": [],
+    "reason": {
+      "root": "The reset stops and starts the Hermes gateway and restores files owned by several services (chat history, uploads, shared files, the public web root); its timer is a system unit.",
+      "filesystem": "state = settings and the demo snapshot (a copy of the reset paths, mode 0700); system = the reset timer in /etc/systemd/system; config = enabling the plugin in the Hermes config; hermes:plugins = the demo plugin; workspace = project and member folders, which every reset puts back. A reset DELETES everything a visitor created in these paths.",
+      "network_egress": "None. Nothing is downloaded and nothing is sent anywhere."
+    }
+  },
+  "release": {
+    "channel": "dev",
+    "artifact": {
+      "url": "https://github.com/mintbot-ai/mintbot-demo/releases/download/v0.1.0/mintbot-demo-0.1.0.tar.gz",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  "updates": {
+    "source": {
+      "kind": "github",
+      "repo": "mintbot-ai/mintbot-demo"
+    },
+    "check": "daily",
+    "policy": "notify"
+  },
+  "targets": [
+    {
+      "runtime": "hermes",
+      "runtime_version": ">=0.18.2",
+      "platforms": [
+        "linux/amd64",
+        "linux/arm64"
+      ],
+      "enforcement": "advisory",
+      "delivery": {
+        "method": "archive",
+        "url": "https://github.com/mintbot-ai/mintbot-demo/releases/download/v0.1.0/mintbot-demo-0.1.0.tar.gz",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "lifecycle": {
+        "install": "install.sh",
+        "upgrade": "upgrade.sh",
+        "health": "health.sh",
+        "enable": "enable.sh",
+        "disable": "disable.sh",
+        "uninstall": "uninstall.sh"
+      }
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+import json
+import re
+import subprocess
+import tarfile
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def _artifact_files():
+    text = (ROOT / "scripts" / "build-artifact.sh").read_text()
+    block = re.search(r"FILES=\((.*?)\)", text, re.S).group(1)
+    return set(block.split())
+
+
+def test_artifact_ships_every_module_and_hook():
+    files = _artifact_files()
+    modules = {f"mintbot_demo/{p.name}" for p in (ROOT / "mintbot_demo").glob("*.py")}
+    assert modules <= files
+    lifecycle = json.loads((ROOT / "agent-extension.json").read_text())["targets"][0]["lifecycle"]
+    assert set(lifecycle.values()) <= files
+    assert {"plugin/plugin.yaml", "plugin/__init__.py"} <= files
+
+
+def _tar_works(tmp_path):
+    """Some agent sandboxes refuse tar's stat of nested files (ENOSYS)."""
+    (tmp_path / "probe" / "sub").mkdir(parents=True)
+    (tmp_path / "probe" / "sub" / "f").write_text("x")
+    # Not -f /dev/null: GNU tar then skips reading the files at all.
+    return subprocess.run(["tar", "-C", str(tmp_path / "probe"), "-cf", str(tmp_path / "probe.tar"),
+                           "sub/f"], capture_output=True).returncode == 0
+
+
+def test_build_is_reproducible(tmp_path):
+    if not _tar_works(tmp_path):
+        pytest.skip("tar cannot stat nested files in this sandbox")
+    digests = []
+    for out in ("a", "b"):
+        result = subprocess.run(["bash", str(ROOT / "scripts" / "build-artifact.sh"), "0.1.0",
+                                 str(tmp_path / out)], check=True, capture_output=True, text=True)
+        digests.append(result.stdout.split()[0])
+    assert digests[0] == digests[1]
+    with tarfile.open(tmp_path / "a" / "mintbot-demo-0.1.0.tar.gz") as tar:
+        assert set(tar.getnames()) == _artifact_files()
+
+
+def test_versions_agree():
+    manifest = json.loads((ROOT / "agent-extension.json").read_text())
+    version = manifest["identity"]["version"]
+    assert f'version = "{version}"' in (ROOT / "pyproject.toml").read_text()
+    assert f'__version__ = "{version}"' in (ROOT / "mintbot_demo" / "__init__.py").read_text()
+    assert f"version: {version}" in (ROOT / "plugin" / "plugin.yaml").read_text()
+    assert f"/v{version}/mintbot-demo-{version}.tar.gz" in manifest["release"]["artifact"]["url"]
+
+
+def test_manifest_declares_no_network():
+    manifest = json.loads((ROOT / "agent-extension.json").read_text())
+    assert manifest["permissions"]["network_egress"] == []
