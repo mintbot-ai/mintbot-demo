@@ -6,7 +6,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OUT_DIR="${2:-${ROOT}/dist}"
 FILES=(
   mintbot_demo/__init__.py mintbot_demo/__main__.py mintbot_demo/config.py mintbot_demo/guard.py
-  mintbot_demo/reset.py mintbot_demo/lifecycle.py plugin/plugin.yaml plugin/__init__.py
+  mintbot_demo/watchdog.py mintbot_demo/lifecycle.py plugin/plugin.yaml plugin/__init__.py
   install.sh upgrade.sh enable.sh disable.sh uninstall.sh health.sh
   README.md LICENSE after-install.md
 )

@@ -6,7 +6,7 @@
     "name": "mintbot-demo",
     "version": "0.1.0",
     "display_name": "mintbot Demo",
-    "description": "Turns this agent into a public demo machine: visitors try everything, and once they are done the machine is put back as it was.",
+    "description": "Turns this agent into a public demo machine: every visitor is a co-user who may try everything, and a watchdog keeps the agent answering.",
     "author": "mintbot.ai",
     "license": "MIT",
     "homepage": "https://github.com/mintbot-ai/mintbot-demo"
@@ -21,35 +21,35 @@
       {
         "name": "demo-turn-note",
         "event": "pre_llm_call",
-        "summary": "Tells the agent it is a shared, resettable demo machine and records visitor activity for the reset timer."
+        "summary": "Tells the agent it is a public demo machine whose visitors share one server as root, so it accepts no real secrets."
       }
     ],
     "cron": [
       {
-        "name": "demo-reset",
+        "name": "demo-watch",
         "schedule": "*/2 * * * *",
-        "summary": "Restores the demo snapshot once the visitor has been quiet for idle_minutes, or max_minutes after they started."
+        "summary": "Starts the agent when it is stopped, restarts it when it stops answering, puts its pinned settings back when restarts do not help, and frees disk space when the disk is nearly full."
       }
     ],
     "welcome": {
       "title": "Welcome to the mintbot demo",
-      "body": "This is a real mintbot AI agent with its own server. Go ahead and play: ask it to research, write code, build a website, automate something, use the terminal. Everything works.\n\nYou can also try it in Telegram: connect your Telegram below and talk to the same agent there.\n\nBefore you start:\n- Every demo visitor uses this same agent. Your chats are not shown to others in the panel, but other visitors can get at them through the agent (its terminal and files).\n- So do not share anything private here: no passwords, card numbers, API keys or personal data.\n- The demo is reset automatically. Everything made here is erased soon after you leave.\n- No mischief: no spam, no attacks on other systems, no illegal content, and do not break the demo for others.\n\nWant an agent of your own that keeps your work private? Get one at mintbot.ai.",
+      "body": "This is a real mintbot AI agent with its own server. Go ahead and play: ask it to research, write code, build a website, automate something, use the terminal. Everything works.\n\nYou can also try it in Telegram: connect your Telegram below and talk to the same agent there.\n\nBefore you start:\n- Every demo visitor is a co-user of this same agent and server, with root rights. The panel shows your chats only to you, but the file system is shared, so other visitors can see your sessions and what you do here.\n- So do not share anything private here: no passwords, card numbers, API keys or personal data.\n- Nothing here is guaranteed to stay: another visitor can change or delete it.\n- No mischief: no spam, no attacks on other systems, no illegal content, and do not break the demo for others.\n\nWant an agent of your own that keeps your work private? Get one at mintbot.ai.",
       "button": "Got it, let's go",
       "audience": "co-users",
       "localized": {
         "et": {
           "title": "Tere tulemast mintboti demosse",
-          "body": "See on päris mintboti AI-agent oma serveriga. Proovi julgelt: lase tal uurida, koodi kirjutada, veebileht teha, midagi automatiseerida või terminalis toimetada. Kõik töötab.\n\nSaad seda proovida ka Telegramis: seo allpool oma Telegram ja räägi seal sama agendiga.\n\nEnne kui alustad:\n- Kõik demo külastajad kasutavad sama agenti. Paneelis sinu vestlusi teistele ei näidata, aga agendi kaudu (terminal, failid) on teistel külastajatel võimalik neid näha.\n- Seega ära pane siia midagi privaatset: ei paroole, kaardinumbreid, API-võtmeid ega isikuandmeid.\n- Demo lähtestatakse automaatselt. Kõik siin tehtu kustub varsti pärast sinu lahkumist.\n- Jama ei tohi korraldada: ei spämmi, ei rünnakuid teiste süsteemide vastu, ei ebaseaduslikku sisu ega demo lõhkumist teistele.\n\nTahad oma agenti, kus sinu töö jääb privaatseks? Saad selle mintbot.ai lehelt.",
+          "body": "See on päris mintboti AI-agent oma serveriga. Proovi julgelt: lase tal uurida, koodi kirjutada, veebileht teha, midagi automatiseerida või terminalis toimetada. Kõik töötab.\n\nSaad seda proovida ka Telegramis: seo allpool oma Telegram ja räägi seal sama agendiga.\n\nEnne kui alustad:\n- Iga demo külastaja on selle sama agendi ja serveri kaaskasutaja, root-õigustes. Paneel näitab sinu vestlusi ainult sulle, aga failisüsteem on ühine, nii et teised külastajad võivad sinu sessioone ja tegemisi näha.\n- Seega ära pane siia midagi privaatset: ei paroole, kaardinumbreid, API-võtmeid ega isikuandmeid.\n- Miski siin ei pruugi alles jääda: teine külastaja võib seda muuta või kustutada.\n- Jama ei tohi korraldada: ei spämmi, ei rünnakuid teiste süsteemide vastu, ei ebaseaduslikku sisu ega demo lõhkumist teistele.\n\nTahad oma agenti, kus sinu töö jääb privaatseks? Saad selle mintbot.ai lehelt.",
           "button": "Selge, alustame"
         },
         "ru": {
           "title": "Добро пожаловать в демо mintbot",
-          "body": "Это настоящий ИИ-агент mintbot со своим сервером. Пробуйте смело: просите его искать информацию, писать код, сделать сайт, что-то автоматизировать или поработать в терминале. Всё работает.\n\nЕго можно попробовать и в Telegram: подключите свой Telegram ниже и общайтесь там с тем же агентом.\n\nПрежде чем начать:\n- Все посетители демо пользуются одним и тем же агентом. В панели ваши чаты другим не показываются, но через агента (терминал, файлы) другие посетители могут до них добраться.\n- Поэтому не делитесь здесь ничем личным: никаких паролей, номеров карт, API-ключей и персональных данных.\n- Демо сбрасывается автоматически. Всё созданное здесь удаляется вскоре после вашего ухода.\n- Без хулиганства: никакого спама, атак на другие системы, незаконного контента, и не ломайте демо для других.\n\nХотите собственного агента, где ваша работа останется приватной? Его можно получить на mintbot.ai.",
+          "body": "Это настоящий ИИ-агент mintbot со своим сервером. Пробуйте смело: просите его искать информацию, писать код, сделать сайт, что-то автоматизировать или поработать в терминале. Всё работает.\n\nЕго можно попробовать и в Telegram: подключите свой Telegram ниже и общайтесь там с тем же агентом.\n\nПрежде чем начать:\n- Каждый посетитель демо — сопользователь одного и того же агента и сервера, с правами root. Панель показывает ваши чаты только вам, но файловая система общая, поэтому другие посетители могут увидеть ваши сессии и то, что вы здесь делаете.\n- Поэтому не делитесь здесь ничем личным: никаких паролей, номеров карт, API-ключей и персональных данных.\n- Ничто здесь не обязано сохраниться: другой посетитель может это изменить или удалить.\n- Без хулиганства: никакого спама, атак на другие системы, незаконного контента, и не ломайте демо для других.\n\nХотите собственного агента, где ваша работа останется приватной? Его можно получить на mintbot.ai.",
           "button": "Понятно, начнём"
         },
         "de": {
           "title": "Willkommen zur mintbot-Demo",
-          "body": "Das ist ein echter mintbot-KI-Agent mit eigenem Server. Probier ruhig alles aus: Lass ihn recherchieren, Code schreiben, eine Website bauen, etwas automatisieren oder im Terminal arbeiten. Alles funktioniert.\n\nDu kannst ihn auch in Telegram ausprobieren: Verbinde unten dein Telegram und sprich dort mit demselben Agenten.\n\nBevor du anfängst:\n- Alle Demo-Besucher nutzen denselben Agenten. Im Panel werden deine Chats anderen nicht angezeigt, aber über den Agenten (Terminal, Dateien) können andere Besucher an sie herankommen.\n- Teile hier also nichts Privates: keine Passwörter, Kartennummern, API-Schlüssel oder persönlichen Daten.\n- Die Demo wird automatisch zurückgesetzt. Alles, was hier entsteht, wird bald nach deinem Besuch gelöscht.\n- Kein Unfug: kein Spam, keine Angriffe auf andere Systeme, keine illegalen Inhalte, und mach die Demo nicht für andere kaputt.\n\nDu möchtest einen eigenen Agenten, bei dem deine Arbeit privat bleibt? Den gibt es auf mintbot.ai.",
+          "body": "Das ist ein echter mintbot-KI-Agent mit eigenem Server. Probier ruhig alles aus: Lass ihn recherchieren, Code schreiben, eine Website bauen, etwas automatisieren oder im Terminal arbeiten. Alles funktioniert.\n\nDu kannst ihn auch in Telegram ausprobieren: Verbinde unten dein Telegram und sprich dort mit demselben Agenten.\n\nBevor du anfängst:\n- Jeder Demo-Besucher ist Mitbenutzer desselben Agenten und Servers, mit Root-Rechten. Das Panel zeigt deine Chats nur dir, aber das Dateisystem ist gemeinsam, sodass andere Besucher deine Sitzungen und das, was du hier tust, sehen können.\n- Teile hier also nichts Privates: keine Passwörter, Kartennummern, API-Schlüssel oder persönlichen Daten.\n- Nichts hier bleibt garantiert erhalten: Ein anderer Besucher kann es ändern oder löschen.\n- Kein Unfug: kein Spam, keine Angriffe auf andere Systeme, keine illegalen Inhalte, und mach die Demo nicht für andere kaputt.\n\nDu möchtest einen eigenen Agenten, bei dem deine Arbeit privat bleibt? Den gibt es auf mintbot.ai.",
           "button": "Verstanden, los geht’s"
         }
       },
@@ -64,13 +64,12 @@
       "state:rw",
       "system:rw",
       "config:rw",
-      "hermes:plugins:rw",
-      "workspace:rw"
+      "hermes:plugins:rw"
     ],
     "network_egress": [],
     "reason": {
-      "root": "The reset stops and starts the Hermes gateway and restores files owned by several services (chat history, uploads, shared files, the public web root); its timer is a system unit.",
-      "filesystem": "state = settings and the demo snapshot (a copy of the reset paths, mode 0700); system = the reset timer in /etc/systemd/system; config = enabling the plugin in the Hermes config; hermes:plugins = the demo plugin; workspace = project and member folders, which every reset puts back. A reset DELETES everything a visitor created in these paths.",
+      "root": "The watchdog starts and restarts the Hermes gateway, puts its settings back and frees disk space; its timer is a system unit.",
+      "filesystem": "state = settings, the watchdog's record and the pinned copy of the agent's settings (mode 0700); system = the watchdog timer in /etc/systemd/system, and old temporary files it removes when the disk is nearly full; config = enabling the plugin in the Hermes config and putting the pinned config.yaml back when the agent no longer starts; hermes:plugins = the demo plugin.",
       "network_egress": "None. Nothing is downloaded and nothing is sent anywhere."
     }
   },

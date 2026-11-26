@@ -1,8 +1,8 @@
 """The demo's settings: one JSON file in the extension's state directory.
 
 The operator edits ``$AXP_STATE_DIR/config.json``; every key is optional and
-falls back to DEFAULTS. The Hermes plugin and the reset timer both read it,
-so a change takes effect on the next turn / the next timer tick without a
+falls back to DEFAULTS. The Hermes plugin and the watchdog both read it, so a
+change takes effect on the next turn / the next watchdog check without a
 reinstall. Nothing here imports outside the standard library: the same file
 is copied into the Hermes plugin directory.
 """
@@ -21,38 +21,27 @@ CONFIG_NAME = "config.json"
 DEFAULT_BLOCKED_TOOLS = ()
 
 DEFAULTS = {
-    # Reset this many minutes after the last turn ...
-    "idle_minutes": 20,
-    # ... and at the latest this many minutes after the first turn since a reset.
-    "max_minutes": 120,
     "blocked_tools": list(DEFAULT_BLOCKED_TOOLS),
-    # Paths restored to their snapshot on every reset. A path that did not
-    # exist at snapshot time is deleted. ``{hermes_home}`` is the Hermes home.
-    "paths": [
-        "{hermes_home}/state.db",
-        "{hermes_home}/state.db-wal",
-        "{hermes_home}/state.db-shm",
-        "{hermes_home}/sessions",
-        "{hermes_home}/memories",
-        "{hermes_home}/skills",
-        "{hermes_home}/cron",
-        # Per-user and shared-project memory, and their frozen prompt copies
-        # (mintbot memory_scope, since mintbot 01c2dd5).
-        "{hermes_home}/mintbot/memory_prompts",
-        "/var/lib/mintbot-agent/multiuser/memories",
-        "/var/lib/mintbot-agent/projects/memories",
-        "/root/projects",
-        "/root/mintbot-users",
-        "/var/lib/mintbot-agent/uploads",
-        "/var/lib/mintbot-agent/uploads.db",
-        "/opt/mintbot-agent/files",
-        "/opt/mintbot-agent/public",
-    ],
-    # The unit stopped while the paths are restored (it holds state.db open,
-    # and stopping it ends every process a visitor started from the terminal).
-    "gateway_unit": "hermes-gateway.service",
-    # Where a visitor who wants to keep an agent is sent.
+    # Where a visitor who wants an agent of their own is sent.
     "signup_url": "https://mintbot.ai/",
+    # The unit the watchdog keeps running.
+    "gateway_unit": "hermes-gateway.service",
+    # Answers 2xx while the gateway is able to take a turn. "" skips the probe
+    # and trusts systemd's word alone.
+    "health_url": "http://127.0.0.1:8642/health",
+    # The watchdog checks every two minutes. A gateway that has been unwell
+    # for this many checks in a row is restarted ...
+    "restart_after_checks": 3,
+    # ... and after this many its pinned files are put back first.
+    "restore_after_checks": 6,
+    # Files copied aside while the agent is known to work (``mintbot-demo
+    # pin``) and put back when restarts alone do not help. ``{hermes_home}``
+    # is the Hermes home. Never list a file whose content rotates (auth.json:
+    # an old sign-in token put back would end the sign-in for good).
+    "pinned_paths": ["{hermes_home}/config.yaml"],
+    # Below this much free space on / the watchdog empties caches and old
+    # temporary files.
+    "min_free_mb": 1024,
 }
 
 
@@ -74,29 +63,32 @@ def load(state_dir: Path) -> dict:
         if not isinstance(data, dict):
             raise ConfigError(f"{path}: must be a JSON object")
     merged = {**DEFAULTS, **data}
-    for key in ("idle_minutes", "max_minutes"):
+    for key in ("restart_after_checks", "restore_after_checks", "min_free_mb"):
         value = merged[key]
         if type(value) is not int or value < 1:
             raise ConfigError(f"{key} must be a positive integer")
-    if merged["idle_minutes"] > merged["max_minutes"]:
-        raise ConfigError("idle_minutes must not exceed max_minutes")
-    for key in ("blocked_tools", "paths"):
+    if merged["restart_after_checks"] > merged["restore_after_checks"]:
+        raise ConfigError("restart_after_checks must not exceed restore_after_checks")
+    for key in ("blocked_tools", "pinned_paths"):
         value = merged[key]
         if not isinstance(value, list) or not all(isinstance(v, str) and v for v in value):
             raise ConfigError(f"{key} must be a list of non-empty strings")
-    for key in ("gateway_unit", "signup_url"):
+    for key in ("gateway_unit", "signup_url", "health_url"):
         if not isinstance(merged[key], str):
             raise ConfigError(f"{key} must be a string")
+    if not merged["gateway_unit"]:
+        raise ConfigError("gateway_unit must not be empty")
     return merged
 
 
 def resolve_paths(config: dict, hermes_home: Path) -> list[Path]:
-    """The configured paths, absolute, with ``{hermes_home}`` filled in.
-    Relative paths and ``..`` are refused: reset deletes what these name."""
+    """The pinned paths, absolute, with ``{hermes_home}`` filled in. Relative
+    paths, ``..`` and top-level entries are refused: a restore overwrites
+    what these name."""
     out = []
-    for raw in config["paths"]:
+    for raw in config["pinned_paths"]:
         path = Path(raw.replace("{hermes_home}", str(hermes_home)))
         if not path.is_absolute() or ".." in path.parts or len(path.parts) < 3:
-            raise ConfigError(f"unsafe reset path: {raw}")
+            raise ConfigError(f"unsafe pinned path: {raw}")
         out.append(path)
     return out

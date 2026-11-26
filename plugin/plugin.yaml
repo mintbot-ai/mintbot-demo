@@ -1,4 +1,4 @@
 name: mintbot_demo
 version: 0.1.0
-description: "mintbot Demo: blocks tools a public demo must not offer and tells the agent it is a resettable demo machine."
+description: "mintbot Demo: tells the agent it is a shared public demo machine and blocks the tools the operator switched off."
 author: "mintbot.ai"

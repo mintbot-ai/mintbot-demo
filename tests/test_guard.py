@@ -1,7 +1,7 @@
 import json
 
 from mintbot_demo.config import DEFAULTS
-from mintbot_demo.guard import ACTIVITY, FIRST_ACTIVITY, Guard
+from mintbot_demo.guard import Guard
 
 
 def test_nothing_is_blocked_by_default(tmp_path):
@@ -19,9 +19,15 @@ def test_operator_blocked_tool_gets_a_relayable_message(tmp_path):
     assert "invite_user" in Guard(tmp_path).before_llm()["context"]
 
 
-def test_note_warns_that_visitors_share_one_agent(tmp_path):
+def test_note_warns_that_visitors_share_one_server_as_root(tmp_path):
     note = Guard(tmp_path).before_llm()["context"]
-    assert "see each other's chats" in note and "switched off" not in note
+    assert "root rights" in note and "read what the others did" in note
+    assert "Switched off" not in note
+
+
+def test_note_promises_no_reset(tmp_path):
+    note = Guard(tmp_path).before_llm()["context"]
+    assert "erased" not in note and "minutes" not in note
 
 
 def test_config_change_applies_without_restart(tmp_path):
@@ -39,26 +45,14 @@ def test_broken_config_falls_back_to_the_defaults(tmp_path):
     assert "[mintbot demo]" in guard.before_llm()["context"]
 
 
-def test_note_is_the_same_bytes_every_turn(tmp_path):
-    clock = iter(range(1000, 2000, 7))
-    guard = Guard(tmp_path, clock=lambda: next(clock))
-    first, second = guard.before_llm(session_id="a"), guard.before_llm(session_id="b")
-    assert first == second
-    assert "20 minutes" in first["context"] and "120 minutes" in first["context"]
+def test_note_is_the_same_bytes_every_turn_and_writes_nothing(tmp_path):
+    guard = Guard(tmp_path)
+    assert guard.before_llm(session_id="a") == guard.before_llm(session_id="b")
+    assert list(tmp_path.iterdir()) == []
 
 
-def test_turn_marks_activity_and_keeps_the_first_one(tmp_path):
-    now = [1000.0]
-    guard = Guard(tmp_path, clock=lambda: now[0])
-    guard.before_llm()
-    now[0] = 1600.0
-    guard.before_llm()
-    assert (tmp_path / FIRST_ACTIVITY).read_text().strip() == "1000"
-    assert (tmp_path / ACTIVITY).stat().st_mtime == 1600.0
-
-
-def test_hook_errors_fail_open(tmp_path):
-    blocker = tmp_path / "file"
-    blocker.write_text("x")
-    guard = Guard(blocker / "state")  # cannot be created
+def test_hook_errors_fail_open(tmp_path, monkeypatch):
+    guard = Guard(tmp_path)
+    monkeypatch.setattr(guard, "config", lambda: {})  # no keys at all
     assert guard.before_llm() is None
+    assert guard.before_tool(tool_name="terminal") is None

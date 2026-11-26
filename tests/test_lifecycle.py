@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import shutil
 import subprocess
 import sys
 
@@ -39,19 +40,21 @@ def life(tmp_path, monkeypatch):
 def test_install_lays_everything_down(life):
     lc, runner, tmp = life
     lc.install()
-    assert (tmp / "prefix" / "lib" / "mintbot_demo" / "reset.py").exists()
+    assert (tmp / "prefix" / "lib" / "mintbot_demo" / "watchdog.py").exists()
+    assert (tmp / "prefix" / "lib" / "plugin" / "plugin.yaml").exists()
     launcher = (tmp / "prefix" / "bin" / "mintbot-demo").read_text()
     assert "-P -m mintbot_demo" in launcher and str(tmp / "state") in launcher
     plugin = tmp / "hermes" / "plugins" / PLUGIN
     assert {p.name for p in plugin.iterdir()} == {
         "plugin.yaml", "__init__.py", "guard.py", "config.py", "demo.json", OWNER}
     assert json.loads((plugin / "demo.json").read_text()) == {"state_dir": str(tmp / "state")}
-    assert json.loads((tmp / "state" / "config.json").read_text())["idle_minutes"] == 20
-    assert "reset --if-due" in (tmp / "systemd" / "mintbot-demo-reset.service").read_text()
-    assert (tmp / "systemd" / "mintbot-demo-reset.timer").exists()
+    assert json.loads((tmp / "state" / "config.json").read_text())["restart_after_checks"] == 3
+    assert (tmp / "systemd" / "mintbot-demo-watch.service").read_text().rstrip().endswith("mintbot-demo watch")
+    assert (tmp / "systemd" / "mintbot-demo-watch.timer").exists()
+    assert (tmp / "state" / "pinned" / "index.json").exists()
     assert any(c[-3:] == ["plugins", "enable", PLUGIN] for c in runner.calls)
-    assert ["systemctl", "enable", "--now", "mintbot-demo-reset.timer"] in runner.calls
-    assert any(c[0] == "systemd-run" and c[-1] == "settle" for c in runner.calls)
+    assert ["systemctl", "enable", "--now", "mintbot-demo-watch.timer"] in runner.calls
+    assert any(c[0] == "systemd-run" and c[-1] == "restart-gateway" for c in runner.calls)
     # Never the gateway itself from inside the hook.
     assert not any(GATEWAY in c for c in runner.calls)
 
@@ -59,9 +62,34 @@ def test_install_lays_everything_down(life):
 def test_upgrade_keeps_the_operators_config(life):
     lc, _, tmp = life
     lc.install()
-    (tmp / "state" / "config.json").write_text(json.dumps({"idle_minutes": 7}))
+    (tmp / "state" / "config.json").write_text(json.dumps({"min_free_mb": 7}))
     lc.upgrade()
-    assert json.loads((tmp / "state" / "config.json").read_text()) == {"idle_minutes": 7}
+    assert json.loads((tmp / "state" / "config.json").read_text()) == {"min_free_mb": 7}
+
+
+def test_install_pins_the_working_settings(life):
+    lc, _, tmp = life
+    settings = tmp / "hermes" / "config.yaml"
+    settings.write_text("model: good\n")
+    lc.install()
+    index = json.loads((tmp / "state" / "pinned" / "index.json").read_text())
+    assert index["files"] == [{"path": str(settings), "stored": "0-config.yaml"}]
+    assert (tmp / "state" / "pinned" / "0-config.yaml").read_text() == "model: good\n"
+
+
+def test_a_deleted_plugin_is_put_back_from_the_installed_copy(life):
+    lc, runner, tmp = life
+    lc.install()
+    assert lc.repair_plugin() is False
+    plugin = tmp / "hermes" / "plugins" / PLUGIN
+    shutil.rmtree(plugin)
+    runner.calls.clear()
+    # The watchdog runs from the prefix, long after the artifact is gone.
+    installed = Lifecycle(env=lc.env, run=runner, systemd_dir=lc.systemd_dir, euid=0)
+    installed.source = tmp / "prefix" / "lib"
+    assert installed.repair_plugin() is True
+    assert (plugin / OWNER).exists() and (plugin / "guard.py").exists()
+    assert runner.calls[-1][-3:] == ["plugins", "enable", PLUGIN]
 
 
 def test_install_refuses_an_unrelated_plugin(life):
@@ -99,7 +127,7 @@ def test_uninstall_removes_and_purges(life):
     lc.env["AXP_PURGE"] = "1"
     lc.uninstall()
     assert not (tmp / "hermes" / "plugins" / PLUGIN).exists()
-    assert not (tmp / "systemd" / "mintbot-demo-reset.timer").exists()
+    assert not (tmp / "systemd" / "mintbot-demo-watch.timer").exists()
     assert not (tmp / "state").exists()
     assert (tmp / "prefix").exists()  # the host removes its own prefix
     assert runner.calls[-1][0] == "systemd-run"
@@ -109,13 +137,13 @@ def test_uninstall_removes_and_purges(life):
 def test_health_names_what_is_missing(life):
     lc, _, _ = life
     lc.install()
-    with pytest.raises(RuntimeError, match="no snapshot"):
-        lc.health()
-    (lc.state / "golden").mkdir()
-    (lc.state / "golden" / "index.json").write_text("{}")
     lc.health()
     lc.run = Runner(returncode=3)
     with pytest.raises(RuntimeError, match="timer"):
+        lc.health()
+    lc.run = Runner()
+    shutil.rmtree(lc.state / "pinned")
+    with pytest.raises(RuntimeError, match="no pinned settings"):
         lc.health()
 
 
@@ -140,7 +168,6 @@ def test_installed_plugin_registers_both_hooks(life):
     (tmp / "state" / "config.json").write_text(json.dumps({"blocked_tools": ["set_model"]}))
     assert hooks["pre_tool_call"](tool_name="set_model", args={})["action"] == "block"
     assert "[mintbot demo]" in hooks["pre_llm_call"](session_id="s")["context"]
-    assert (tmp / "state" / "activity").exists()
 
 
 def test_main_reports_errors_without_a_traceback(capsys, monkeypatch):

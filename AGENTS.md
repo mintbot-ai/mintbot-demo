@@ -15,6 +15,8 @@ Read it before cutting a release.
   `beaver/journeys/axp_packages/test_mintbot_demo.py`. Until then
   `agent-extension.json` is an unsigned template and its artifact digest is a
   placeholder.
-- A reset deletes data. Every path it touches comes from `config.json`
-  (`config.resolve_paths` refuses relative paths, `..` and top-level dirs);
-  never widen the defaults to platform-owned files.
+- The watchdog acts on a live machine as root. It may start and restart the
+  gateway, put back the pinned files (`config.resolve_paths` refuses relative
+  paths, `..` and top-level dirs) and clear caches. Never let it delete what
+  a visitor made, never pin a file whose content rotates (`auth.json`), and
+  leave the platform's own services to mintbot.
