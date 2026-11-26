@@ -6,7 +6,7 @@
     "name": "mintbot-demo",
     "version": "0.1.0",
     "display_name": "mintbot Demo",
-    "description": "Turns this agent into a public demo machine: every visitor is a co-user who may try everything, and a watchdog keeps the agent answering.",
+    "description": "Turns this agent into a public demo machine: anyone may join it as a co-user at /join and try everything, usage figures are public at /statistics, and a watchdog keeps the agent answering.",
     "author": "mintbot.ai",
     "license": "MIT",
     "homepage": "https://github.com/mintbot-ai/mintbot-demo"
@@ -113,6 +113,8 @@
     }
   ],
   "management": {
-    "removal": "owner"
+    "removal": "owner",
+    "join": "open",
+    "statistics": "public"
   }
 }

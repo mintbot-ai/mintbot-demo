@@ -55,9 +55,13 @@ def test_versions_agree():
     assert f"/v{version}/mintbot-demo-{version}.tar.gz" in manifest["release"]["artifact"]["url"]
 
 
-def test_manifest_reserves_removal_to_the_owner():
+def test_manifest_opens_the_agent_and_reserves_removal_to_the_owner():
+    """mintbot's host extensions (axp_host_extras): anyone may join at /join,
+    the usage figures are public at /statistics, only the owner removes it."""
     manifest = json.loads((ROOT / "agent-extension.json").read_text())
-    assert manifest["management"] == {"removal": "owner"}
+    assert manifest["management"] == {"removal": "owner", "join": "open", "statistics": "public"}
+    # The host refuses an open join without the text a visitor reads first.
+    assert manifest["provides"]["welcome"]["body"]
 
 
 def test_welcome_fits_the_host_limits():

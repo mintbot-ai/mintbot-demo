@@ -2,6 +2,9 @@
 
 In about 20 seconds the agent restarts once to load the demo plugin.
 
+- Anyone who opens `/join` on this agent's address becomes a co-user while
+  "Allow additional users" is on (Settings -> Users). `/statistics` shows how
+  much the demo is used. Both links are on this extension's row in Settings.
 - Every visitor you let in is a co-user with root rights on this server, and
   visitors can see each other's files and sessions. The welcome screen tells
   them so. Do not install this on an agent that holds anything private.
