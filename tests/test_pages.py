@@ -107,6 +107,28 @@ def test_watch_projection_does_not_read_history_or_expose_reports(tmp_path, monk
     assert len(reads) == 1
 
 
+def test_public_pages_take_their_look_from_the_panel_stylesheet(tmp_path, monkeypatch):
+    monkeypatch.setenv('AXP_STATE_DIR', str(tmp_path))
+    monkeypatch.setattr(pages, '_cached_usage', None)
+    monkeypatch.setattr(pages, 'usage', lambda now: dict(
+        hour=0, day=0, week=0, conversations_day=0, conversations_week=0,
+        last_message_at=None, days={'2026-01-01': 0}))
+    figures = pages.statistics(dict(
+        health_only=False, visitors=dict(joined=0, pending=0, joined_day=0, joined_week=0, telegram=0),
+        limit=200, sharing=True, answering=True, name='Demo', host='demo.invalid'))
+    welcome = pages.join(dict(name='Demo', host='demo.invalid', notice='', texts=WELCOME, lang='en',
+                              languages={'en': dict(native='English', region='gb')}, picker_label='Language'))
+    for page in (figures, welcome):
+        # The panel's light theme, and its stylesheet ahead of the page's own layout.
+        assert '<html lang="en" data-theme="light">' in page
+        assert page.index('<link rel="stylesheet" href="/assets/css/base.css">') < page.index('<style>')
+    # The layout sheet names the panel's tokens and defines no palette of its own.
+    for sheet in ('statistics.css', 'join.css'):
+        css = pages.asset(sheet)
+        assert 'color-scheme' not in css and not re.search(r'(?<![\w-])--[\w-]+\s*:', css), sheet
+    assert not re.search(r'#[0-9a-fA-F]{3,8}\b', pages.asset('statistics.css'))
+
+
 @pytest.mark.parametrize('raw', [b'{', b'[]', b'x' * 32769])
 def test_invalid_watch_is_unknown(tmp_path, raw):
     (tmp_path / 'watch.json').write_bytes(raw)

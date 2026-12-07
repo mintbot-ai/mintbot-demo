@@ -235,9 +235,10 @@ def statistics(data):
              f'Updated {_ago(time.time() - data["at"])}; refreshes every minute.</p>')
     title = html.escape(data['name']) + ': usage'
     host = html.escape(data['host'])
-    return (f'<!doctype html><html lang="en"><meta charset="utf-8">'
+    return ('<!doctype html><html lang="en" data-theme="light"><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             '<meta http-equiv="refresh" content="60"><meta name="robots" content="noindex">'
             f'<title>{title}</title><link rel="icon" href="/assets/img/icon.svg">'
+            '<link rel="stylesheet" href="/assets/css/base.css">'
             f'<style>{asset("statistics.css")}</style><main><p class="host">{host}</p>'
             f'<h1>{title}</h1>{body}</main></html>')

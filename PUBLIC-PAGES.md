@@ -2,8 +2,10 @@
 
 The AXP archive contains the renderer, the private statistics/watchdog projection,
 layout styles and the direct-visit link and join-state notices for every panel locale. Nothing is
-fetched from another site. Join uses the agent's regular panel stylesheet, logo,
-flag SVGs and language registry; the signed installed record supplies plain-text
+fetched from another site. Both pages take their colors, type and radii from the
+agent's regular panel stylesheet (`/assets/css/base.css`, light theme); the package's
+own `join.css` and `statistics.css` are layout only and define no palette. Join also
+uses the panel's logo, flag SVGs and language registry; the signed installed record supplies plain-text
 welcome fields. `body` is complete localized copy without an address, including on an older host.
 When the host supplies `agent_email` from `mail_store.address()`, `intro_with_email`
 replaces the first paragraph; its single `{agent_email}` becomes a mailto link.
