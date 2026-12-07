@@ -25,12 +25,14 @@ itself. Nothing is reset between visitors.
   shows how many people joined and how many messages the agent got (hour,
   day, week, per day). Counts only: no names, addresses or conversations.
 - **Welcome screen with the warning.** `provides.welcome` (audience
-  `co-users`, in en, et, ru, de), shown once per browser in the panel's
-  language: play freely, but every visitor is a co-user of this one agent
+  `co-users`) introduces the demo agent and its email address,
+  `agent1234@mintbot.ai`, in all 21 panel languages. Visitors can try the
+  agent, but every visitor is a co-user of this one agent
   and server with root rights. The panel shows a visitor only their own
   chats, yet the file system is shared, so other visitors can see their
-  sessions and what they do. Share nothing private, and no mischief. The
-  dialog also offers connecting Telegram.
+  sessions and what they do. Share nothing private: others can change or
+  delete your work. The welcome ends with an invitation to order a private
+  agent at mintbot.ai.
 - **Demo note** (Hermes `pre_llm_call` hook). Every turn the agent is told it
   is a shared public demo, must not accept real secrets, refuses abuse, and
   points people who want their own agent to mintbot.ai. The note's text is

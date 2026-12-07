@@ -36,10 +36,14 @@ def watchdog(lenient: bool = False) -> Watchdog:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="mintbot-demo")
     sub = parser.add_subparsers(dest="command", required=True)
-    for command in ("status", "watch", "pin", "restart-gateway"):
+    for command in ("status", "watch", "pin", "restart-gateway", "pages"):
         sub.add_parser(command)
     args = parser.parse_args(argv)
     try:
+        if args.command == "pages":
+            from .page_server import serve
+            serve()
+            return 0
         if args.command == "status":
             out = watchdog(lenient=True).status()
         elif args.command == "watch":

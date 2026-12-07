@@ -31,111 +31,158 @@
         "summary": "Starts the agent when it is stopped, restarts it when it stops answering, puts its pinned settings back when restarts do not help, and frees disk space when the disk is nearly full."
       }
     ],
+    "settings_section": {
+      "title": "mintbot Demo",
+      "summary": "Panel · Telegram · mintbot.ai",
+      "icon": "chat"
+    },
     "welcome": {
-      "title": "Welcome to the mintbot demo",
-      "body": "This is a real mintbot AI agent with its own server. Go ahead and play: ask it to research, write code, build a website, automate something, use the terminal. Everything works.\n\nAfter you join, you can link your Telegram account and talk to this same agent there. You cannot link it on the /join page.\n\nBefore you start:\n- Every demo visitor is a co-user of this same agent and server, with root rights. The panel shows your chats only to you, but the file system is shared, so other visitors can see your sessions and what you do here.\n- So do not share anything private here: no passwords, card numbers, API keys or personal data.\n- Nothing here is guaranteed to stay: another visitor can change or delete it.\n- No mischief: no spam, no attacks on other systems, no illegal content, and do not break the demo for others.\n\nWant an agent of your own that keeps your work private? Get one at mintbot.ai.",
-      "button": "Got it, let's go",
+      "title": "Try the mintbot demo agent",
+      "body": "This AI agent has its own server and email address: agent1234@mintbot.ai. Ask it to research a topic, write code, build a website, automate a task or use the terminal.\n\nBefore you start:\n- Every demo visitor is a co-user of this same agent and server, with root rights. The panel shows your chats only to you, but the file system is shared, so other visitors can see your sessions and what you do here.\n- So do not share anything private here: no passwords, card numbers, API keys or personal data.\n- Nothing here is guaranteed to stay: another visitor can change or delete it.\n- No mischief: no spam, no attacks on other systems, no illegal content, and do not break the demo for others.\n\nWant a private agent? Order one at mintbot.ai.",
+      "button": "Chat in the panel",
+      "telegram_button": "Chat on Telegram",
+      "order_button": "Order a private agent",
       "audience": "co-users",
       "localized": {
         "bn": {
-          "title": "mintbot-এর ডেমোতে স্বাগতম",
-          "body": "এটি mintbot-এর একটি আসল এআই এজেন্ট, যার নিজস্ব সার্ভার আছে। কোনো বিষয়ে খোঁজ নিতে, কোড লিখতে, ওয়েবসাইট বানাতে, কোনো কাজ স্বয়ংক্রিয় করতে বা টার্মিনাল ব্যবহার করতে বলুন।\n\nডেমোতে যোগ দেওয়ার পর আপনার Telegram অ্যাকাউন্ট যুক্ত করে সেখানেও একই এজেন্টের সঙ্গে কথা বলতে পারবেন। যোগ দেওয়ার পাতায় (/join) অ্যাকাউন্ট যুক্ত করা যায় না।\n\nসব দর্শনার্থী একই এজেন্ট ও সার্ভার ব্যবহার করেন এবং সবারই root অধিকার আছে। প্যানেলে আপনার চ্যাট শুধু আপনিই দেখতে পান। কিন্তু ফাইল সিস্টেম সবার জন্য উন্মুক্ত, তাই অন্যরা আপনার সেশন ও কাজকর্ম দেখতে পারেন। পাসওয়ার্ড, কার্ড নম্বর, API কী বা ব্যক্তিগত তথ্য দেবেন না। আপনার কাজ সংরক্ষিত থাকবে, এমন নিশ্চয়তা নেই: অন্যরা তা বদলে ফেলতে বা মুছে দিতে পারেন।\n\nস্প্যাম পাঠাবেন না, অন্য সিস্টেমে আক্রমণ করবেন না, বেআইনি বিষয়বস্তু শেয়ার করবেন না এবং অন্যদের জন্য ডেমোটি নষ্ট করবেন না। নিজের কাজ ব্যক্তিগত রাখতে চাইলে mintbot.ai থেকে নিজের এজেন্ট নিন।",
-          "button": "বুঝেছি, শুরু করি"
+          "title": "mintbot-এর ডেমো এজেন্ট ব্যবহার করে দেখুন",
+          "body": "এই এআই এজেন্টের নিজস্ব সার্ভার ও ইমেল ঠিকানা আছে। ইমেল ঠিকানাটি হলো agent1234@mintbot.ai। এজেন্টকে কোনো বিষয়ে খোঁজ নিতে, কোড লিখতে, ওয়েবসাইট বানাতে, কোনো কাজ স্বয়ংক্রিয় করতে বা টার্মিনাল ব্যবহার করতে বলুন।\n\nসব দর্শনার্থী একই এজেন্ট ও সার্ভার ব্যবহার করেন এবং সবারই root অধিকার আছে। প্যানেলে আপনার চ্যাট শুধু আপনিই দেখতে পান। কিন্তু ফাইল সিস্টেম সবার জন্য উন্মুক্ত, তাই অন্যরা আপনার সেশন ও কাজকর্ম দেখতে পারেন। পাসওয়ার্ড, কার্ড নম্বর, API কী বা ব্যক্তিগত তথ্য দেবেন না। আপনার কাজ সংরক্ষিত থাকবে, এমন নিশ্চয়তা নেই: অন্যরা তা বদলে ফেলতে বা মুছে দিতে পারেন।\n\nস্প্যাম পাঠাবেন না, অন্য সিস্টেমে আক্রমণ করবেন না, বেআইনি বিষয়বস্তু শেয়ার করবেন না এবং অন্যদের জন্য ডেমোটি নষ্ট করবেন না।\n\nনিজের জন্য আলাদা এজেন্ট চান? mintbot.ai থেকে অর্ডার করুন।",
+          "button": "প্যানেলে চ্যাট করুন",
+          "telegram_button": "Telegram-এ চ্যাট করুন",
+          "order_button": "ব্যক্তিগত এজেন্ট অর্ডার করুন"
         },
         "da": {
-          "title": "Velkommen til mintbot-demoen",
-          "body": "Her kan du prøve en rigtig AI-agent fra mintbot med sin egen server. Bed den om at undersøge et emne, skrive kode, bygge en hjemmeside, automatisere en opgave eller bruge terminalen.\n\nNår du har tilmeldt dig, kan du tilknytte din Telegram-konto og tale med den samme agent der. Det kan du ikke gøre på tilmeldingssiden (/join).\n\nAlle besøgende deler agenten og serveren og har root-adgang. I panelet er det kun dig, der ser dine samtaler, men filsystemet er fælles. Andre kan derfor se dine sessioner og det, du laver. Del aldrig adgangskoder, kortnumre, API-nøgler eller andre personlige oplysninger. Intet er sikret mod ændringer eller sletning fra andre besøgende.\n\nUndlad at sende spam, angribe andre systemer eller dele ulovligt indhold. Ødelæg ikke demoen for andre. Vil du holde dit arbejde privat, kan du få din egen agent på mintbot.ai.",
-          "button": "Forstået, lad os begynde"
+          "title": "Prøv mintbots demoagent",
+          "body": "Denne AI-agent har sin egen server og sin egen mailadresse: agent1234@mintbot.ai. Bed den om at undersøge et emne, skrive kode, bygge en hjemmeside, automatisere en opgave eller bruge terminalen.\n\nAlle besøgende deler agenten og serveren og har root-adgang. I panelet er det kun dig, der ser dine samtaler, men filsystemet er fælles. Andre kan derfor se dine sessioner og det, du laver. Del aldrig adgangskoder, kortnumre, API-nøgler eller andre personlige oplysninger. Intet er sikret mod ændringer eller sletning fra andre besøgende.\n\nUndlad at sende spam, angribe andre systemer eller dele ulovligt indhold. Ødelæg ikke demoen for andre.\n\nVil du have en privat agent? Bestil en på mintbot.ai.",
+          "button": "Chat i panelet",
+          "telegram_button": "Chat på Telegram",
+          "order_button": "Bestil en privat agent"
         },
         "de": {
-          "title": "Willkommen zur mintbot-Demo",
-          "body": "Das ist ein echter mintbot-KI-Agent mit eigenem Server. Probier ruhig alles aus: Lass ihn recherchieren, Code schreiben, eine Website bauen, etwas automatisieren oder im Terminal arbeiten. Alles funktioniert.\n\nNach dem Beitritt kannst du dein Telegram-Konto verknüpfen und dort mit demselben Agenten sprechen. Auf der Seite /join ist die Verknüpfung nicht möglich.\n\nBevor du anfängst:\n- Jeder Demo-Besucher ist Mitbenutzer desselben Agenten und Servers, mit Root-Rechten. Das Panel zeigt deine Chats nur dir, aber das Dateisystem ist gemeinsam, sodass andere Besucher deine Sitzungen und das, was du hier tust, sehen können.\n- Teile hier also nichts Privates: keine Passwörter, Kartennummern, API-Schlüssel oder persönlichen Daten.\n- Nichts hier bleibt garantiert erhalten: Ein anderer Besucher kann es ändern oder löschen.\n- Kein Unfug: kein Spam, keine Angriffe auf andere Systeme, keine illegalen Inhalte, und mach die Demo nicht für andere kaputt.\n\nDu möchtest einen eigenen Agenten, bei dem deine Arbeit privat bleibt? Den gibt es auf mintbot.ai.",
-          "button": "Verstanden, los geht’s"
+          "title": "Probier den Demo-Agenten von mintbot aus",
+          "body": "Dieser KI-Agent hat einen eigenen Server und eine eigene E-Mail-Adresse: agent1234@mintbot.ai. Lass ihn ein Thema recherchieren, Code schreiben, eine Website bauen, eine Aufgabe automatisieren oder im Terminal arbeiten.\n\nBevor du anfängst:\n- Jeder Demo-Besucher ist Mitbenutzer desselben Agenten und Servers, mit Root-Rechten. Das Panel zeigt deine Chats nur dir, aber das Dateisystem ist gemeinsam, sodass andere Besucher deine Sitzungen und das, was du hier tust, sehen können.\n- Teile hier also nichts Privates: keine Passwörter, Kartennummern, API-Schlüssel oder persönlichen Daten.\n- Nichts hier bleibt garantiert erhalten: Ein anderer Besucher kann es ändern oder löschen.\n- Kein Unfug: kein Spam, keine Angriffe auf andere Systeme, keine illegalen Inhalte, und mach die Demo nicht für andere kaputt.\n\nDu möchtest einen privaten Agenten? Bestell ihn auf mintbot.ai.",
+          "button": "Im Panel chatten",
+          "telegram_button": "Auf Telegram chatten",
+          "order_button": "Privaten Agenten bestellen"
         },
         "es": {
-          "title": "Te damos la bienvenida a la demo de mintbot",
-          "body": "Este es un agente de IA de mintbot con su propio servidor. Pídele que investigue un tema, escriba código, cree un sitio web, automatice una tarea o use la terminal.\n\nDespués de unirte podrás vincular tu cuenta de Telegram y hablar allí con el mismo agente. No puedes vincularla en la página de acceso (/join).\n\nTodos los visitantes comparten el agente y el servidor y tienen permisos de root. En el panel solo tú ves tus chats, pero el sistema de archivos es compartido: otras personas pueden ver tus sesiones y lo que haces. No compartas contraseñas, números de tarjeta, claves de API ni datos personales. No se garantiza que tu trabajo se conserve: otros visitantes pueden modificarlo o borrarlo.\n\nNo envíes spam, no ataques otros sistemas, no compartas contenido ilegal ni estropees la demo para los demás. Si quieres que tu trabajo sea privado, consigue tu propio agente en mintbot.ai.",
-          "button": "Entendido, empezar"
+          "title": "Prueba el agente de demostración de mintbot",
+          "body": "Este agente de IA tiene su propio servidor y su propia dirección de correo: agent1234@mintbot.ai. Pídele que investigue un tema, escriba código, cree un sitio web, automatice una tarea o use la terminal.\n\nTodos los visitantes comparten el agente y el servidor y tienen permisos de root. En el panel solo tú ves tus chats, pero el sistema de archivos es compartido: otras personas pueden ver tus sesiones y lo que haces. No compartas contraseñas, números de tarjeta, claves de API ni datos personales. No se garantiza que tu trabajo se conserve: otros visitantes pueden modificarlo o borrarlo.\n\nNo envíes spam, no ataques otros sistemas, no compartas contenido ilegal ni estropees la demo para los demás.\n\n¿Quieres un agente privado? Pídelo en mintbot.ai.",
+          "button": "Chatear en el panel",
+          "telegram_button": "Chatear en Telegram",
+          "order_button": "Pedir un agente privado"
         },
         "et": {
-          "title": "Tere tulemast mintboti demosse",
-          "body": "See on päris mintboti AI-agent oma serveriga. Proovi julgelt: lase tal uurida, koodi kirjutada, veebileht teha, midagi automatiseerida või terminalis toimetada. Kõik töötab.\n\nPärast liitumist saad siduda oma Telegrami konto ja seal sama agendiga vestelda. Liitumislehel (/join) kontot siduda ei saa.\n\nEnne kui alustad:\n- Iga demo külastaja on selle sama agendi ja serveri kaaskasutaja, root-õigustes. Paneel näitab sinu vestlusi ainult sulle, aga failisüsteem on ühine, nii et teised külastajad võivad sinu sessioone ja tegemisi näha.\n- Seega ära pane siia midagi privaatset: ei paroole, kaardinumbreid, API-võtmeid ega isikuandmeid.\n- Miski siin ei pruugi alles jääda: teine külastaja võib seda muuta või kustutada.\n- Jama ei tohi korraldada: ei spämmi, ei rünnakuid teiste süsteemide vastu, ei ebaseaduslikku sisu ega demo lõhkumist teistele.\n\nTahad oma agenti, kus sinu töö jääb privaatseks? Saad selle mintbot.ai lehelt.",
-          "button": "Selge, alustame"
+          "title": "Tere tulemast mintbot demo agenti proovima",
+          "body": "Sellel AI-agendil on oma server ja e-posti aadress: agent1234@mintbot.ai. Palu tal mõnda teemat uurida, koodi kirjutada, veebileht teha, mõni ülesanne automatiseerida või terminalis töötada.\n\nEnne kui alustad:\n- Iga demo külastaja on selle sama agendi ja serveri kaaskasutaja, root-õigustes. Paneel näitab sinu vestlusi ainult sulle, aga failisüsteem on ühine, nii et teised külastajad võivad sinu sessioone ja tegemisi näha.\n- Seega ära pane siia midagi privaatset: ei paroole, kaardinumbreid, API-võtmeid ega isikuandmeid.\n- Miski siin ei pruugi alles jääda: teine külastaja võib seda muuta või kustutada.\n- Jama ei tohi korraldada: ei spämmi, ei rünnakuid teiste süsteemide vastu, ei ebaseaduslikku sisu ega demo lõhkumist teistele.\n\nSoovid privaatset agenti? Telli see mintbot.ai lehelt.",
+          "button": "Vestle paneelis",
+          "telegram_button": "Vestle Telegramis",
+          "order_button": "Telli privaatne agent"
         },
         "fa": {
-          "title": "به دموی mintbot خوش آمدید",
-          "body": "این یک دستیار واقعی هوش مصنوعی mintbot با سرور اختصاصی خودش است. از آن بخواهید دربارهٔ موضوعی تحقیق کند، کد بنویسد، وب‌سایت بسازد، کاری را خودکار کند یا با ترمینال کار کند.\n\nپس از پیوستن می‌توانید حساب تلگرام (Telegram) خود را وصل کنید و همان‌جا با همین دستیار گفتگو کنید. وصل کردن حساب در صفحهٔ عضویت (/join) امکان‌پذیر نیست.\n\nهمهٔ بازدیدکنندگان از یک دستیار و یک سرور مشترک استفاده می‌کنند و دسترسی کامل (root) دارند. در پنل فقط خودتان گفتگوهایتان را می‌بینید، اما چون فایل‌سیستم مشترک است، دیگران می‌توانند نشست‌ها و فعالیت‌هایتان را ببینند. رمز عبور، شمارهٔ کارت، کلید API یا اطلاعات شخصی را اینجا وارد نکنید. هیچ تضمینی نیست که کارتان باقی بماند؛ بازدیدکنندگان دیگر می‌توانند آن را تغییر دهند یا حذف کنند.\n\nهرزنامه نفرستید، به سامانه‌های دیگر حمله نکنید، محتوای غیرقانونی منتشر نکنید و دمو را برای دیگران خراب نکنید. اگر می‌خواهید کارتان خصوصی بماند، دستیار خودتان را از mintbot.ai بگیرید.",
-          "button": "متوجه شدم، شروع کنیم"
+          "title": "دستیار هوش مصنوعی mintbot را در این دمو امتحان کنید",
+          "body": "این دستیار سرور و نشانی ایمیل خودش را دارد: agent1234@mintbot.ai. از آن بخواهید دربارهٔ موضوعی تحقیق کند، کد بنویسد، وب‌سایت بسازد، کاری را خودکار کند یا با ترمینال کار کند.\n\nهمهٔ بازدیدکنندگان از یک دستیار و یک سرور مشترک استفاده می‌کنند و دسترسی کامل (root) دارند. در پنل فقط خودتان گفتگوهایتان را می‌بینید، اما چون فایل‌سیستم مشترک است، دیگران می‌توانند نشست‌ها و فعالیت‌هایتان را ببینند. رمز عبور، شمارهٔ کارت، کلید API یا اطلاعات شخصی را اینجا وارد نکنید. هیچ تضمینی نیست که کارتان باقی بماند؛ بازدیدکنندگان دیگر می‌توانند آن را تغییر دهند یا حذف کنند.\n\nهرزنامه نفرستید، به سامانه‌های دیگر حمله نکنید، محتوای غیرقانونی منتشر نکنید و دمو را برای دیگران خراب نکنید.\n\nدستیار خصوصی می‌خواهید؟ از mintbot.ai سفارش دهید.",
+          "button": "گفت‌وگو در پنل",
+          "telegram_button": "گفت‌وگو در تلگرام",
+          "order_button": "سفارش دستیار خصوصی"
         },
         "fi": {
-          "title": "Tervetuloa kokeilemaan mintbotia",
-          "body": "Tämä on oikea mintbotin tekoälyagentti, jolla on oma palvelin. Pyydä sitä etsimään tietoa, kirjoittamaan koodia, tekemään verkkosivut, automatisoimaan tehtävä tai käyttämään päätettä.\n\nLiittymisen jälkeen voit yhdistää Telegram-tilisi ja jutella siellä saman agentin kanssa. Tiliä ei voi yhdistää liittymissivulla (/join).\n\nKaikki kävijät käyttävät samaa agenttia ja palvelinta pääkäyttäjän oikeuksin (root). Paneelissa vain sinä näet omat keskustelusi, mutta tiedostojärjestelmä on yhteinen. Muut kävijät voivat nähdä istuntosi ja tekemisesi. Älä jaa salasanoja, korttinumeroita, API-avaimia tai henkilötietoja. Mikään ei välttämättä säily: muut voivat muuttaa tai poistaa työsi.\n\nÄlä lähetä roskapostia, hyökkää muihin järjestelmiin, jaa laitonta sisältöä tai pilaa demoa muilta. Jos haluat pitää työsi yksityisenä, hanki oma agentti osoitteesta mintbot.ai.",
-          "button": "Selvä, aloitetaan"
+          "title": "Tervetuloa kokeilemaan mintbotin demoagenttia",
+          "body": "Tällä tekoälyagentilla on oma palvelin ja oma sähköpostiosoite: agent1234@mintbot.ai. Pyydä sitä etsimään tietoa, kirjoittamaan koodia, tekemään verkkosivut, automatisoimaan tehtävä tai käyttämään päätettä.\n\nKaikki kävijät käyttävät samaa agenttia ja palvelinta pääkäyttäjän oikeuksin (root). Paneelissa vain sinä näet omat keskustelusi, mutta tiedostojärjestelmä on yhteinen. Muut kävijät voivat nähdä istuntosi ja tekemisesi. Älä jaa salasanoja, korttinumeroita, API-avaimia tai henkilötietoja. Mikään ei välttämättä säily: muut voivat muuttaa tai poistaa työsi.\n\nÄlä lähetä roskapostia, hyökkää muihin järjestelmiin, jaa laitonta sisältöä tai pilaa demoa muilta.\n\nHaluatko yksityisen agentin? Tilaa se osoitteesta mintbot.ai.",
+          "button": "Keskustele paneelissa",
+          "telegram_button": "Keskustele Telegramissa",
+          "order_button": "Tilaa yksityinen agentti"
         },
         "fr": {
-          "title": "Bienvenue dans la démo de mintbot",
-          "body": "Vous pouvez essayer un véritable agent IA mintbot doté de son propre serveur. Demandez-lui de faire une recherche, d’écrire du code, de créer un site web, d’automatiser une tâche ou d’utiliser le terminal.\n\nUne fois la démo rejointe, vous pourrez associer votre compte Telegram pour y discuter avec le même agent. Cette association n’est pas possible sur la page d’inscription (/join).\n\nTous les visiteurs partagent le même agent et le même serveur et disposent des droits root. Dans le panneau, vous seul voyez vos conversations, mais le système de fichiers est commun : les autres peuvent voir vos sessions et ce que vous faites. Ne communiquez ni mots de passe, ni numéros de carte, ni clés API, ni données personnelles. Rien ne garantit que votre travail sera conservé : d’autres visiteurs peuvent le modifier ou le supprimer.\n\nN’envoyez pas de spam, n’attaquez pas d’autres systèmes, ne partagez pas de contenu illégal et ne rendez pas la démo inutilisable pour les autres. Pour travailler en privé, obtenez votre propre agent sur mintbot.ai.",
-          "button": "Compris, commencer"
+          "title": "Essayez l’agent de démonstration de mintbot",
+          "body": "Cet agent IA a son propre serveur et sa propre adresse e-mail : agent1234@mintbot.ai. Demandez-lui de faire une recherche, d’écrire du code, de créer un site web, d’automatiser une tâche ou d’utiliser le terminal.\n\nTous les visiteurs partagent le même agent et le même serveur et disposent des droits root. Dans le panneau, vous seul voyez vos conversations, mais le système de fichiers est commun : les autres peuvent voir vos sessions et ce que vous faites. Ne communiquez ni mots de passe, ni numéros de carte, ni clés API, ni données personnelles. Rien ne garantit que votre travail sera conservé : d’autres visiteurs peuvent le modifier ou le supprimer.\n\nN’envoyez pas de spam, n’attaquez pas d’autres systèmes, ne partagez pas de contenu illégal et ne rendez pas la démo inutilisable pour les autres.\n\nVous souhaitez un agent privé ? Commandez-le sur mintbot.ai.",
+          "button": "Discuter dans le panneau",
+          "telegram_button": "Discuter sur Telegram",
+          "order_button": "Commander un agent privé"
         },
         "hi": {
-          "title": "mintbot के डेमो में आपका स्वागत है",
-          "body": "यह mintbot का असली AI एजेंट है और इसका अपना सर्वर है। इससे किसी विषय पर जानकारी जुटाने, कोड लिखने, वेबसाइट बनाने, कोई काम अपने आप करने या टर्मिनल इस्तेमाल करने को कहें।\n\nडेमो से जुड़ने के बाद आप अपना Telegram खाता लिंक कर सकते हैं और वहाँ इसी एजेंट से बात कर सकते हैं। जुड़ने वाले पेज (/join) पर खाता लिंक नहीं किया जा सकता।\n\nसभी आगंतुक एक ही एजेंट और सर्वर का इस्तेमाल करते हैं और सभी के पास root अधिकार हैं। पैनल में आपकी चैट सिर्फ़ आपको दिखती है, लेकिन फ़ाइल सिस्टम साझा है। इसलिए दूसरे लोग आपके सत्र और आपका काम देख सकते हैं। यहाँ पासवर्ड, कार्ड नंबर, API कुंजी या निजी जानकारी साझा न करें। आपका काम सुरक्षित रहने की गारंटी नहीं है: दूसरे लोग उसे बदल या मिटा सकते हैं।\n\nस्पैम न भेजें, दूसरे सिस्टम पर हमला न करें, गैरकानूनी सामग्री साझा न करें और दूसरों के लिए डेमो खराब न करें। अगर आप अपना काम निजी रखना चाहते हैं, तो mintbot.ai पर अपना एजेंट लें।",
-          "button": "ठीक है, शुरू करें"
+          "title": "mintbot का डेमो एजेंट आज़माएँ",
+          "body": "इस AI एजेंट का अपना सर्वर है और इसका ईमेल पता है agent1234@mintbot.ai। इससे किसी विषय पर जानकारी जुटाने, कोड लिखने, वेबसाइट बनाने, कोई काम अपने आप करने या टर्मिनल इस्तेमाल करने को कहें।\n\nसभी आगंतुक एक ही एजेंट और सर्वर का इस्तेमाल करते हैं और सभी के पास root अधिकार हैं। पैनल में आपकी चैट सिर्फ़ आपको दिखती है, लेकिन फ़ाइल सिस्टम साझा है। इसलिए दूसरे लोग आपके सत्र और आपका काम देख सकते हैं। यहाँ पासवर्ड, कार्ड नंबर, API कुंजी या निजी जानकारी साझा न करें। आपका काम सुरक्षित रहने की गारंटी नहीं है: दूसरे लोग उसे बदल या मिटा सकते हैं।\n\nस्पैम न भेजें, दूसरे सिस्टम पर हमला न करें, गैरकानूनी सामग्री साझा न करें और दूसरों के लिए डेमो खराब न करें।\n\nअपना निजी एजेंट चाहते हैं? mintbot.ai पर ऑर्डर करें।",
+          "button": "पैनल में चैट करें",
+          "telegram_button": "Telegram पर चैट करें",
+          "order_button": "निजी एजेंट ऑर्डर करें"
         },
         "hu": {
-          "title": "Üdvözlünk a mintbot demójában!",
-          "body": "Ez egy valódi mintbot MI-ügynök saját szerverrel. Kérd meg, hogy járjon utána egy témának, írjon kódot, készítsen weboldalt, automatizáljon egy feladatot vagy használja a terminált.\n\nA csatlakozás után összekapcsolhatod a Telegram-fiókodat, és ott is beszélgethetsz ugyanezzel az ügynökkel. A csatlakozási oldalon (/join) nem lehet fiókot összekapcsolni.\n\nMinden látogató ugyanazt az ügynököt és szervert használja, és mindenkinek rendszergazdai (root) jogosultsága van. A kezelőfelületen csak te látod a saját beszélgetéseidet, de a fájlrendszer közös, így mások is láthatják a munkameneteidet és azt, hogy mit csinálsz. Ne adj meg jelszót, kártyaszámot, API-kulcsot vagy személyes adatot. Semmi sem marad meg biztosan: mások módosíthatják vagy törölhetik a munkádat.\n\nNe küldj kéretlen üzeneteket, ne támadj meg más rendszereket, ne ossz meg illegális tartalmat, és ne tedd tönkre másoknak a demót. Ha szeretnéd a munkádat magadnak megtartani, a mintbot.ai oldalon saját ügynököt szerezhetsz.",
-          "button": "Értem, kezdjük"
+          "title": "Próbáld ki a mintbot demóügynökét!",
+          "body": "Ennek az MI-ügynöknek saját szervere és e-mail-címe van: agent1234@mintbot.ai. Kérd meg, hogy járjon utána egy témának, írjon kódot, készítsen weboldalt, automatizáljon egy feladatot vagy használja a terminált.\n\nMinden látogató ugyanazt az ügynököt és szervert használja, és mindenkinek rendszergazdai (root) jogosultsága van. A kezelőfelületen csak te látod a saját beszélgetéseidet, de a fájlrendszer közös, így mások is láthatják a munkameneteidet és azt, hogy mit csinálsz. Ne adj meg jelszót, kártyaszámot, API-kulcsot vagy személyes adatot. Semmi sem marad meg biztosan: mások módosíthatják vagy törölhetik a munkádat.\n\nNe küldj kéretlen üzeneteket, ne támadj meg más rendszereket, ne ossz meg illegális tartalmat, és ne tedd tönkre másoknak a demót.\n\nPrivát ügynököt szeretnél? Rendelj egyet a mintbot.ai oldalon.",
+          "button": "Csevegés a panelen",
+          "telegram_button": "Csevegés a Telegramon",
+          "order_button": "Privát ügynök rendelése"
         },
         "id": {
-          "title": "Selamat datang di demo mintbot",
-          "body": "Ini agen AI mintbot sungguhan dengan server sendiri. Coba minta agen ini mencari informasi, menulis kode, membuat situs web, mengotomatiskan tugas, atau menggunakan terminal.\n\nSetelah bergabung, Anda bisa menautkan akun Telegram untuk mengobrol dengan agen yang sama di sana. Akun tidak bisa ditautkan di halaman pendaftaran (/join).\n\nSemua pengunjung menggunakan agen dan server yang sama dengan akses root. Di panel, hanya Anda yang bisa melihat percakapan Anda, tetapi sistem berkas dipakai bersama. Pengunjung lain bisa melihat sesi dan aktivitas Anda. Jangan bagikan kata sandi, nomor kartu, kunci API, atau data pribadi. Tidak ada jaminan pekerjaan Anda akan tersimpan: pengunjung lain dapat mengubah atau menghapusnya.\n\nJangan mengirim spam, menyerang sistem lain, membagikan konten ilegal, atau merusak demo bagi orang lain. Jika ingin pekerjaan Anda tetap pribadi, dapatkan agen sendiri di mintbot.ai.",
-          "button": "Saya mengerti, mulai"
+          "title": "Coba agen demo mintbot",
+          "body": "Agen AI ini punya server dan alamat email sendiri: agent1234@mintbot.ai. Coba minta agen ini mencari informasi, menulis kode, membuat situs web, mengotomatiskan tugas, atau menggunakan terminal.\n\nSemua pengunjung menggunakan agen dan server yang sama dengan akses root. Di panel, hanya Anda yang bisa melihat percakapan Anda, tetapi sistem berkas dipakai bersama. Pengunjung lain bisa melihat sesi dan aktivitas Anda. Jangan bagikan kata sandi, nomor kartu, kunci API, atau data pribadi. Tidak ada jaminan pekerjaan Anda akan tersimpan: pengunjung lain dapat mengubah atau menghapusnya.\n\nJangan mengirim spam, menyerang sistem lain, membagikan konten ilegal, atau merusak demo bagi orang lain.\n\nIngin agen pribadi? Pesan di mintbot.ai.",
+          "button": "Mengobrol di panel",
+          "telegram_button": "Mengobrol di Telegram",
+          "order_button": "Pesan agen pribadi"
         },
         "ja": {
-          "title": "mintbot のデモへようこそ",
-          "body": "専用サーバーで動く本物の mintbot AI エージェントをお試しいただけます。調べものやコードの作成、ウェブサイトの構築、作業の自動化、ターミナルの操作などを頼んでみてください。\n\nデモに参加した後で Telegram アカウントを連携すると、Telegram でも同じエージェントと話せます。参加ページ（/join）では連携できません。\n\n参加者全員が同じエージェントとサーバーを使い、全員に root 権限があります。パネルで自分のチャットを見られるのは本人だけですが、ファイルシステムは共有されています。そのため、他の参加者もあなたのセッションや作業内容を見ることができます。パスワード、カード番号、API キー、個人情報は入力しないでください。他の参加者が変更・削除できるため、作業内容が残る保証はありません。\n\nスパムの送信、他のシステムへの攻撃、違法なコンテンツの投稿はしないでください。他の方がデモを使えなくなるような行為もお控えください。作業内容を非公開にしたい方は、mintbot.ai でご自身のエージェントをご利用ください。",
-          "button": "内容を確認して始める"
+          "title": "mintbot のデモ用エージェントを試してみましょう",
+          "body": "この AI エージェントには専用のサーバーとメールアドレス（agent1234@mintbot.ai）があります。調べものやコードの作成、ウェブサイトの構築、作業の自動化、ターミナルの操作などを頼んでみてください。\n\n参加者全員が同じエージェントとサーバーを使い、全員に root 権限があります。パネルで自分のチャットを見られるのは本人だけですが、ファイルシステムは共有されています。そのため、他の参加者もあなたのセッションや作業内容を見ることができます。パスワード、カード番号、API キー、個人情報は入力しないでください。他の参加者が変更・削除できるため、作業内容が残る保証はありません。\n\nスパムの送信、他のシステムへの攻撃、違法なコンテンツの投稿はしないでください。他の方がデモを使えなくなるような行為もお控えください。\n\n自分専用のエージェントは mintbot.ai でお申し込みください。",
+          "button": "パネルでチャット",
+          "telegram_button": "Telegramでチャット",
+          "order_button": "自分専用のエージェントを申し込む"
         },
         "lv": {
-          "title": "Laipni lūdzam mintbot demonstrācijas vidē!",
-          "body": "Šeit vari izmēģināt īstu mintbot mākslīgā intelekta aģentu ar savu serveri. Palūdz tam izpētīt kādu tēmu, uzrakstīt kodu, izveidot tīmekļvietni, automatizēt uzdevumu vai strādāt terminālī.\n\nPēc pievienošanās varēsi piesaistīt savu Telegram kontu un tur sarunāties ar to pašu aģentu. Pievienošanās lapā (/join) kontu piesaistīt nevar.\n\nVisi apmeklētāji izmanto vienu aģentu un serveri, un visiem ir administratora (root) tiesības. Panelī savas sarunas redzi tikai tu, taču failu sistēma ir kopīga, tāpēc citi var redzēt tavas sesijas un to, ko dari. Neievadi paroles, karšu numurus, API atslēgas vai personas datus. Nav garantijas, ka tavs darbs saglabāsies: citi to var mainīt vai izdzēst.\n\nNesūti mēstules, neuzbrūc citām sistēmām, neizplati nelikumīgu saturu un nesabojā demonstrāciju citiem. Ja vēlies strādāt privāti, iegūsti savu aģentu vietnē mintbot.ai.",
-          "button": "Sapratu, sākt"
+          "title": "Izmēģini mintbot demo aģentu!",
+          "body": "Šim mākslīgā intelekta aģentam ir savs serveris un sava e-pasta adrese: agent1234@mintbot.ai. Palūdz tam izpētīt kādu tēmu, uzrakstīt kodu, izveidot tīmekļvietni, automatizēt uzdevumu vai strādāt terminālī.\n\nVisi apmeklētāji izmanto vienu aģentu un serveri, un visiem ir administratora (root) tiesības. Panelī savas sarunas redzi tikai tu, taču failu sistēma ir kopīga, tāpēc citi var redzēt tavas sesijas un to, ko dari. Neievadi paroles, karšu numurus, API atslēgas vai personas datus. Nav garantijas, ka tavs darbs saglabāsies: citi to var mainīt vai izdzēst.\n\nNesūti mēstules, neuzbrūc citām sistēmām, neizplati nelikumīgu saturu un nesabojā demonstrāciju citiem.\n\nVēlies privātu aģentu? Pasūti to vietnē mintbot.ai.",
+          "button": "Tērzēt panelī",
+          "telegram_button": "Tērzēt Telegram",
+          "order_button": "Pasūtīt privātu aģentu"
         },
         "nl": {
-          "title": "Welkom bij de mintbot-demo",
-          "body": "Dit is een echte AI-agent van mintbot met een eigen server. Vraag de agent iets uit te zoeken, code te schrijven, een website te bouwen, een taak te automatiseren of de terminal te gebruiken.\n\nNadat je bent toegetreden, kun je je Telegram-account koppelen en daar met dezelfde agent praten. Koppelen kan niet op de aanmeldpagina (/join).\n\nAlle bezoekers delen dezelfde agent en server en hebben rootrechten. In het paneel zie alleen jij je chats, maar het bestandssysteem is gedeeld. Andere bezoekers kunnen daardoor je sessies zien en kijken wat je doet. Deel geen wachtwoorden, kaartnummers, API-sleutels of persoonsgegevens. Niets blijft gegarandeerd bewaard: anderen kunnen je werk wijzigen of verwijderen.\n\nVerstuur geen spam, val geen andere systemen aan, deel geen illegale inhoud en maak de demo niet stuk voor anderen. Wil je je werk privé houden? Neem dan een eigen agent op mintbot.ai.",
-          "button": "Begrepen, aan de slag"
+          "title": "Probeer de demoagent van mintbot",
+          "body": "Deze AI-agent heeft een eigen server en een eigen e-mailadres: agent1234@mintbot.ai. Vraag de agent iets uit te zoeken, code te schrijven, een website te bouwen, een taak te automatiseren of de terminal te gebruiken.\n\nAlle bezoekers delen dezelfde agent en server en hebben rootrechten. In het paneel zie alleen jij je chats, maar het bestandssysteem is gedeeld. Andere bezoekers kunnen daardoor je sessies zien en kijken wat je doet. Deel geen wachtwoorden, kaartnummers, API-sleutels of persoonsgegevens. Niets blijft gegarandeerd bewaard: anderen kunnen je werk wijzigen of verwijderen.\n\nVerstuur geen spam, val geen andere systemen aan, deel geen illegale inhoud en maak de demo niet stuk voor anderen.\n\nWil je een privéagent? Bestel er een op mintbot.ai.",
+          "button": "Chat in het paneel",
+          "telegram_button": "Chat op Telegram",
+          "order_button": "Bestel een privéagent"
         },
         "ru": {
-          "title": "Добро пожаловать в демо mintbot",
-          "body": "Это настоящий ИИ-агент mintbot со своим сервером. Пробуйте смело: просите его искать информацию, писать код, сделать сайт, что-то автоматизировать или поработать в терминале. Всё работает.\n\nПосле присоединения вы сможете привязать свой аккаунт Telegram и общаться там с этим же агентом. На странице /join привязать аккаунт нельзя.\n\nПрежде чем начать:\n- Каждый посетитель демо — сопользователь одного и того же агента и сервера, с правами root. Панель показывает ваши чаты только вам, но файловая система общая, поэтому другие посетители могут увидеть ваши сессии и то, что вы здесь делаете.\n- Поэтому не делитесь здесь ничем личным: никаких паролей, номеров карт, API-ключей и персональных данных.\n- Ничто здесь не обязано сохраниться: другой посетитель может это изменить или удалить.\n- Без хулиганства: никакого спама, атак на другие системы, незаконного контента, и не ломайте демо для других.\n\nХотите собственного агента, где ваша работа останется приватной? Его можно получить на mintbot.ai.",
-          "button": "Понятно, начнём"
+          "title": "Попробуйте демоагента mintbot",
+          "body": "У этого ИИ-агента есть свой сервер и свой адрес электронной почты: agent1234@mintbot.ai. Попросите его найти информацию, написать код, создать сайт, автоматизировать задачу или поработать в терминале.\n\nПрежде чем начать:\n- Каждый посетитель демо — сопользователь одного и того же агента и сервера, с правами root. Панель показывает ваши чаты только вам, но файловая система общая, поэтому другие посетители могут увидеть ваши сессии и то, что вы здесь делаете.\n- Поэтому не делитесь здесь ничем личным: никаких паролей, номеров карт, API-ключей и персональных данных.\n- Ничто здесь не обязано сохраниться: другой посетитель может это изменить или удалить.\n- Без хулиганства: никакого спама, атак на другие системы, незаконного контента, и не ломайте демо для других.\n\nХотите агента только для себя? Закажите его на mintbot.ai.",
+          "button": "Общаться в панели",
+          "telegram_button": "Общаться в Telegram",
+          "order_button": "Заказать личного агента"
         },
         "sv": {
-          "title": "Välkommen till mintbot-demon",
-          "body": "Här kan du prova en riktig AI-agent från mintbot med en egen server. Be den undersöka en fråga, skriva kod, bygga en webbplats, automatisera en uppgift eller använda terminalen.\n\nNär du har gått med kan du koppla ditt Telegram-konto och prata med samma agent där. Det går inte att koppla kontot på registreringssidan (/join).\n\nAlla besökare delar samma agent och server och har root-behörighet. I panelen ser bara du dina chattar, men filsystemet är gemensamt. Andra kan därför se dina sessioner och vad du gör. Dela inga lösenord, kortnummer, API-nycklar eller personuppgifter. Det finns ingen garanti för att ditt arbete sparas: andra besökare kan ändra eller radera ditt arbete.\n\nSkicka inte skräppost, angrip inte andra system, dela inte olagligt innehåll och förstör inte demon för andra. Vill du hålla ditt arbete privat kan du skaffa en egen agent på mintbot.ai.",
-          "button": "Jag förstår, börja"
+          "title": "Prova mintbots demoagent",
+          "body": "Den här AI-agenten har en egen server och en egen e-postadress: agent1234@mintbot.ai. Be den undersöka en fråga, skriva kod, bygga en webbplats, automatisera en uppgift eller använda terminalen.\n\nAlla besökare delar samma agent och server och har root-behörighet. I panelen ser bara du dina chattar, men filsystemet är gemensamt. Andra kan därför se dina sessioner och vad du gör. Dela inga lösenord, kortnummer, API-nycklar eller personuppgifter. Det finns ingen garanti för att ditt arbete sparas: andra besökare kan ändra eller radera ditt arbete.\n\nSkicka inte skräppost, angrip inte andra system, dela inte olagligt innehåll och förstör inte demon för andra.\n\nVill du ha en privat agent? Beställ en på mintbot.ai.",
+          "button": "Chatta i panelen",
+          "telegram_button": "Chatta på Telegram",
+          "order_button": "Beställ en privat agent"
         },
         "tl": {
-          "title": "Maligayang pagdating sa demo ng mintbot",
-          "body": "Tunay na AI agent ng mintbot ito, na may sarili nitong server. Subukan mong magpasaliksik, magpasulat ng code, magpagawa ng website, magpa-automate ng gawain, o ipagamit dito ang terminal.\n\nPagkasali mo, puwede mong iugnay ang iyong Telegram account para makausap ang parehong agent sa Telegram. Hindi puwedeng iugnay ang account sa pahina ng pagsali (/join).\n\nIisa ang agent at server na ginagamit ng lahat ng bisita, at lahat ay may root access. Sa panel, ikaw lang ang nakakakita ng mga chat mo, pero iisa ang file system na gamit ng lahat. Kaya makikita ng ibang bisita ang mga session mo at ang ginagawa mo rito. Huwag magbahagi ng password, numero ng card, API key, o personal na impormasyon. Walang garantiyang mananatili ang gawa mo: puwede itong baguhin o burahin ng iba.\n\nHuwag magpadala ng spam, umatake sa ibang sistema, magbahagi ng ilegal na nilalaman, o sirain ang demo para sa iba. Kung gusto mong manatiling pribado ang gawa mo, kumuha ng sarili mong agent sa mintbot.ai.",
-          "button": "Naiintindihan ko, simulan na"
+          "title": "Subukan ang demo agent ng mintbot",
+          "body": "May sariling server at email address ang AI agent na ito: agent1234@mintbot.ai. Subukan mong magpasaliksik, magpasulat ng code, magpagawa ng website, magpa-automate ng gawain, o ipagamit dito ang terminal.\n\nIisa ang agent at server na ginagamit ng lahat ng bisita, at lahat ay may root access. Sa panel, ikaw lang ang nakakakita ng mga chat mo, pero iisa ang file system na gamit ng lahat. Kaya makikita ng ibang bisita ang mga session mo at ang ginagawa mo rito. Huwag magbahagi ng password, numero ng card, API key, o personal na impormasyon. Walang garantiyang mananatili ang gawa mo: puwede itong baguhin o burahin ng iba.\n\nHuwag magpadala ng spam, umatake sa ibang sistema, magbahagi ng ilegal na nilalaman, o sirain ang demo para sa iba.\n\nGusto mo ng pribadong agent? Umorder sa mintbot.ai.",
+          "button": "Makipag-chat sa panel",
+          "telegram_button": "Makipag-chat sa Telegram",
+          "order_button": "Umorder ng pribadong agent"
         },
         "tr": {
-          "title": "mintbot demosuna hoş geldiniz",
-          "body": "Bu, kendi sunucusu olan gerçek bir mintbot yapay zekâ ajanıdır. Ondan bir konuyu araştırmasını, kod yazmasını, web sitesi oluşturmasını, bir işi otomatikleştirmesini veya terminali kullanmasını isteyebilirsiniz.\n\nDemoya katıldıktan sonra Telegram hesabınızı bağlayıp aynı ajanla orada konuşabilirsiniz. Hesabınızı katılım sayfasında (/join) bağlayamazsınız.\n\nTüm ziyaretçiler aynı ajanı ve sunucuyu kullanır ve hepsinin root yetkisi vardır. Panelde sohbetlerinizi yalnızca siz görürsünüz, ancak dosya sistemi ortaktır. Bu nedenle başkaları oturumlarınızı ve burada yaptıklarınızı görebilir. Parola, kart numarası, API anahtarı veya kişisel veri paylaşmayın. Çalışmanızın saklanacağı garanti edilmez: başka bir ziyaretçi onu değiştirebilir veya silebilir.\n\nSpam göndermeyin, başka sistemlere saldırmayın, yasa dışı içerik paylaşmayın ve demoyu başkaları için kullanılamaz hâle getirmeyin. Çalışmanızın gizli kalmasını istiyorsanız mintbot.ai üzerinden kendi ajanınızı edinebilirsiniz.",
-          "button": "Anladım, başlayalım"
+          "title": "mintbot demo ajanını deneyin",
+          "body": "Bu yapay zekâ ajanının kendi sunucusu ve e-posta adresi var: agent1234@mintbot.ai. Ondan bir konuyu araştırmasını, kod yazmasını, web sitesi oluşturmasını, bir işi otomatikleştirmesini veya terminali kullanmasını isteyebilirsiniz.\n\nTüm ziyaretçiler aynı ajanı ve sunucuyu kullanır ve hepsinin root yetkisi vardır. Panelde sohbetlerinizi yalnızca siz görürsünüz, ancak dosya sistemi ortaktır. Bu nedenle başkaları oturumlarınızı ve burada yaptıklarınızı görebilir. Parola, kart numarası, API anahtarı veya kişisel veri paylaşmayın. Çalışmanızın saklanacağı garanti edilmez: başka bir ziyaretçi onu değiştirebilir veya silebilir.\n\nSpam göndermeyin, başka sistemlere saldırmayın, yasa dışı içerik paylaşmayın ve demoyu başkaları için kullanılamaz hâle getirmeyin.\n\nSize özel bir ajan mı istiyorsunuz? mintbot.ai üzerinden sipariş verin.",
+          "button": "Panelde sohbet et",
+          "telegram_button": "Telegram’da sohbet et",
+          "order_button": "Özel ajan sipariş et"
         },
         "uk": {
-          "title": "Вітаємо в демоверсії mintbot!",
-          "body": "Це справжній ШІ-агент mintbot із власним сервером. Попросіть його дослідити тему, написати код, створити сайт, автоматизувати завдання чи попрацювати в терміналі.\n\nПісля приєднання ви зможете прив’язати свій обліковий запис Telegram і спілкуватися там із тим самим агентом. На сторінці приєднання (/join) прив’язати обліковий запис не можна.\n\nУсі відвідувачі користуються одним агентом і сервером та мають права root. На панелі ваші чати бачите лише ви, але файлова система спільна, тому інші можуть бачити ваші сеанси й те, що ви робите. Не вводьте паролів, номерів карток, ключів API чи персональних даних. Збереження вашої роботи не гарантоване: інші відвідувачі можуть змінити чи видалити її.\n\nНе розсилайте спам, не атакуйте інші системи, не поширюйте незаконних матеріалів і не псуйте демоверсію для інших. Якщо хочете працювати приватно, отримайте власного агента на mintbot.ai.",
-          "button": "Зрозуміло, почнімо"
+          "title": "Спробуйте демоагента mintbot",
+          "body": "Цей ШІ-агент має власний сервер і власну електронну адресу: agent1234@mintbot.ai. Попросіть його дослідити тему, написати код, створити сайт, автоматизувати завдання чи попрацювати в терміналі.\n\nУсі відвідувачі користуються одним агентом і сервером та мають права root. На панелі ваші чати бачите лише ви, але файлова система спільна, тому інші можуть бачити ваші сеанси й те, що ви робите. Не вводьте паролів, номерів карток, ключів API чи персональних даних. Збереження вашої роботи не гарантоване: інші відвідувачі можуть змінити чи видалити її.\n\nНе розсилайте спам, не атакуйте інші системи, не поширюйте незаконних матеріалів і не псуйте демоверсію для інших.\n\nХочете приватного агента? Замовте його на mintbot.ai.",
+          "button": "Спілкуватися в панелі",
+          "telegram_button": "Спілкуватися в Telegram",
+          "order_button": "Замовити особистого агента"
         },
         "zh": {
-          "title": "欢迎体验 mintbot 演示版",
-          "body": "这是一个真正的 mintbot AI 智能体，有自己的服务器。你可以让它查资料、写代码、搭建网站、自动处理任务，或使用终端。\n\n加入后，你可以绑定自己的 Telegram 账号，在那里与同一个智能体聊天。加入页面（/join）不能绑定账号。\n\n所有访客共用同一个智能体和同一台服务器，而且每个人都有 root 权限。在面板中，只有你能看到自己的聊天，但文件系统是共享的，因此其他访客可以查看你的会话以及你在这里所做的事。请勿输入密码、银行卡号、API 密钥或个人信息。这里的内容不保证保留：其他访客可以修改或删除你的成果。\n\n请勿发送垃圾信息、攻击其他系统、发布违法内容，也不要破坏他人的体验。如果想让自己的工作保持私密，可以到 mintbot.ai 获取专属智能体。",
-          "button": "我明白了，开始体验"
+          "title": "来试试 mintbot 的演示智能体",
+          "body": "这个 AI 智能体有自己的服务器和邮箱，邮箱地址是 agent1234@mintbot.ai。你可以让它查资料、写代码、搭建网站、自动处理任务，或使用终端。\n\n所有访客共用同一个智能体和同一台服务器，而且每个人都有 root 权限。在面板中，只有你能看到自己的聊天，但文件系统是共享的，因此其他访客可以查看你的会话以及你在这里所做的事。请勿输入密码、银行卡号、API 密钥或个人信息。这里的内容不保证保留：其他访客可以修改或删除你的成果。\n\n请勿发送垃圾信息、攻击其他系统、发布违法内容，也不要破坏他人的体验。\n\n想要自己的私有智能体？可以到 mintbot.ai 订购。",
+          "button": "在面板中聊天",
+          "telegram_button": "在 Telegram 中聊天",
+          "order_button": "订购专属智能体"
         }
       },
       "actions": [

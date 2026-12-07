@@ -197,3 +197,19 @@ def test_main_reports_errors_without_a_traceback(capsys, monkeypatch):
     assert main(["install"]) == 1
     assert "needs root" in capsys.readouterr().err
     assert main(["bogus"]) == 2
+
+def test_upgrade_installs_package_owned_public_service(life):
+    lc, runner, _ = life
+    # Legacy installation: old watchdog unit and operator state, no renderer.
+    lc.state.mkdir()
+    (lc.state / 'config.json').write_text(json.dumps({'min_free_mb': 8}))
+    (lc.systemd_dir / 'mintbot-demo-watch.service').touch()
+    lc.upgrade()
+    assert json.loads((lc.state / 'config.json').read_text()) == {'min_free_mb': 8}
+    assert (lc.prefix / 'lib/mintbot_demo/pages.py').is_file()
+    assert (lc.systemd_dir / 'mintbot-demo-pages.service').is_file()
+    assert ['systemctl', 'restart', 'mintbot-demo-pages.service'] in runner.calls
+    lc.disable()
+    assert ['systemctl', 'disable', '--now', 'mintbot-demo-pages.service'] in runner.calls
+    lc.uninstall()
+    assert not (lc.systemd_dir / 'mintbot-demo-pages.service').exists()

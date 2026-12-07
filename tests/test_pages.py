@@ -1,0 +1,106 @@
+"""Package owns public rendering, language chrome, usage aggregation and watch projection."""
+import json
+from pathlib import Path
+import re
+import sqlite3
+import time
+
+import pytest
+from mintbot_demo import pages
+
+ROOT = Path(__file__).resolve().parents[1]
+WELCOME = json.loads((ROOT / 'agent-extension.json').read_text())['provides']['welcome']
+CHROME = json.loads(pages.asset('chrome.json'))
+
+
+def test_all_locales_render_safe_text_and_one_private_site_link():
+    langs = {code: dict(native=code, region='gb', rtl=code=='fa') for code in CHROME}
+    assert len(langs) == 21 and set(langs) == {'en', *WELCOME['localized']}
+    for code in langs:
+        text = WELCOME if code == 'en' else WELCOME['localized'][code]
+        payload = dict(name='A&B', host='demo.invalid', notice='', languages=langs,
+                       texts=text, lang=code, picker_label='Language')
+        page = pages.join(payload)
+        assert 'agent1234@mintbot.ai' in page and 'mailto:' not in page
+        assert page.count('href="https://mintbot.ai"') == 1, code
+        assert page.count('hreflang=') == 21 and f'action="/join?lang={code}"' in page
+        for state in ('closed', 'busy', 'full'):
+            closed = pages.join({**payload, 'notice': state})
+            assert CHROME[code]['join.' + state] in closed and '<form ' not in closed
+    assert pages._plain('<b>e&f</b> other@mintbot.ai mintbot.ai.evil') == '<p>&lt;b&gt;e&amp;f&lt;/b&gt; other@mintbot.ai mintbot.ai.evil</p>'
+
+
+def _state_db(path, rows):
+    conn = sqlite3.connect(path)
+    conn.executescript("CREATE TABLE sessions (id TEXT PRIMARY KEY, source TEXT);"
+                       "CREATE TABLE messages (id INTEGER PRIMARY KEY, session_id TEXT, role TEXT,"
+                       " content TEXT, timestamp REAL);")
+    sources = {session: source for session, source, _, _ in rows}
+    conn.executemany("INSERT INTO sessions VALUES (?,?)", sources.items())
+    conn.executemany("INSERT INTO messages (session_id, role, content, timestamp) VALUES (?,?,?,?)",
+                     [(session, role, "a private sentence", stamp) for session, _, role, stamp in rows])
+    conn.commit()
+    conn.close()
+    return path
+
+
+NOW = 1_800_000_000.0  # 2027-01-15 08:00 UTC
+
+
+def test_usage_counts_what_people_sent_and_nothing_else(tmp_path):
+    db = _state_db(tmp_path / "state.db", [
+        ("old", "api_server", "user", NOW - 20 * 86400),      # before the window
+        ("a", "api_server", "user", NOW - 3 * 86400),
+        ("a", "api_server", "assistant", NOW - 3 * 86400 + 5),
+        ("job", "cron", "user", NOW - 7200),                   # no person sent it
+        ("b", "telegram", "user", NOW - 7000),
+        ("b", "telegram", "tool", NOW - 6990),
+        ("b", "telegram", "user", NOW - 1800),
+        ("c", None, "user", NOW - 60),
+        ("c", None, "user", NOW + 500),                        # a clock that ran ahead
+    ])
+    figures = pages.usage(db, now=NOW)
+    assert (figures["hour"], figures["day"], figures["week"]) == (2, 3, 4)
+    assert (figures["conversations_day"], figures["conversations_week"]) == (2, 3)
+    assert figures["last_message_at"] == NOW - 60
+    assert len(figures["days"]) == pages.HISTORY_DAYS
+    assert figures["days"]["2027-01-15"] == 3 and figures["days"]["2027-01-12"] == 1
+    assert sum(figures["days"].values()) == 4
+
+
+def test_usage_of_an_agent_without_history_is_all_zeros(tmp_path):
+    figures = pages.usage(tmp_path / "absent.db", now=NOW)
+    assert figures["week"] == 0 and figures["last_message_at"] is None
+    (tmp_path / "broken.db").write_text("not a database")
+    assert pages.usage(tmp_path / "broken.db", now=NOW)["week"] == 0
+
+
+@pytest.mark.parametrize('age,well,strikes,state', [(0,True,0,'healthy'),(0,False,0,'degraded'),
+    (0,True,2,'degraded'),(301,True,0,'stale'),(-500,True,0,'unknown'),(0,True,False,'unknown')])
+def test_watch_projection_does_not_read_history_or_expose_reports(tmp_path, monkeypatch, age, well, strikes, state):
+    monkeypatch.setenv('AXP_STATE_DIR', str(tmp_path))
+    checked = time.time() - age
+    (tmp_path/'watch.json').write_text(json.dumps(dict(checked=checked, well=well, strikes=strikes,
+        last_actions=['put back the pinned /private-token'], last_action_at=checked)))
+    data = dict(health_only=True, visitors=dict(joined=0,pending=0,joined_day=0,joined_week=0,telegram=0),
+                limit=200,sharing=True,answering=True,name='Demo',host='demo.invalid')
+    monkeypatch.setattr(pages, 'usage', lambda **kw: pytest.fail('health must not scan history'))
+    assert json.loads(pages.statistics(data)) == dict(watchdog=state,at_capacity=False,sharing=True,answering=True)
+    monkeypatch.setattr(pages, '_cached_usage', None)
+    reads = []
+    def usage(now):
+        reads.append(now)
+        return dict(hour=0,day=0,week=0,conversations_day=0,conversations_week=0,last_message_at=None, days={'2026-01-01':0})
+    monkeypatch.setattr(pages, 'usage', usage)
+    html = pages.statistics({**data, 'health_only':False})
+    assert '<details>' in html and '14 days (UTC)' in html and 'private-token' not in html
+    if state == 'healthy':
+        assert 'Restored settings' in html
+    pages.statistics({**data, 'health_only':False})
+    assert len(reads) == 1
+
+
+@pytest.mark.parametrize('raw', [b'{', b'[]', b'x' * 32769])
+def test_invalid_watch_is_unknown(tmp_path, raw):
+    (tmp_path / 'watch.json').write_bytes(raw)
+    assert pages.read_watch(tmp_path, time.time()).state == 'unknown'

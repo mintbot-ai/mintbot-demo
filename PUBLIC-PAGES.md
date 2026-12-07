@@ -1,0 +1,36 @@
+# The public pages
+
+The AXP archive contains the renderer, the private statistics/watchdog projection,
+layout styles and the five join-state strings for every panel locale. Nothing is
+fetched from another site. Join uses the agent's regular panel stylesheet, logo,
+flag SVGs and language registry; the signed installed record supplies plain-text
+welcome fields. Only the standalone first-party site name becomes a link.
+
+Install and upgrade place `mintbot-demo-pages.service` beside the watchdog. It
+listens only on `/run/mintbot-demo-pages/renderer.sock` (root-private directory),
+with a read-only system, no Linux capabilities, a private network and only Unix
+sockets. It reads a capped watchdog record and message metadata (not message
+text); only counts, timestamps and allowlisted action categories are public.
+The host sends selected welcome fields, public labels and aggregate member
+counts, never the incoming HTTP request or credentials. All HTML is scriptless.
+Only the host can issue an invitation, enforce sharing, capacity and rate limits,
+or access the panel session. Disable stops the renderer; uninstall removes it.
+
+## Rollout
+
+Update the signed package on demo agents and confirm its service is active before
+rolling out the host boundary. The earlier host can still serve its own pages.
+A new host with an old or stopped renderer fails closed (503); no invitation is
+issued and marketing readiness stays off. Missing/disabled package: 404. Watchdog
+config and pins are preserved on upgrade. Non-demo hosts install no renderer.
+For service supervision inspect `systemctl status mintbot-demo-pages.service`.
+
+## Cross-repository browser smoke
+
+With both checkouts available, build the test artifact into the host worktree's
+`.demo-smoke` directory, copy the matching `agent-extension.json` there, then run
+`bash developer_tools/run_tests.sh mintbot_tests/agent/test_demo_package_browser.py`
+from the host checkout. Remove the two disposable inputs afterward. The sandbox
+runs a renderer from that artifact on a temporary Unix socket, drives the actual
+host routes and checks desktop, mobile, RTL, flag selection, safe links, form
+locale, health, statistics history and disabled state without contacting a VPS.

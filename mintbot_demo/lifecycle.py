@@ -43,6 +43,35 @@ Type=oneshot
 ExecStart={launcher} watch
 """
 
+PAGES = "mintbot-demo-pages.service"
+PAGE_UNIT = """[Unit]
+Description=mintbot Demo: read-only public page renderer
+
+[Service]
+ExecStart={launcher} pages
+RuntimeDirectory=mintbot-demo-pages
+RuntimeDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateDevices=yes
+PrivateTmp=yes
+PrivateNetwork=yes
+# Do not expose the machine's D-Bus/systemd control sockets to the renderer.
+TemporaryFileSystem=/run
+BindPaths=/run/mintbot-demo-pages
+RestrictAddressFamilies=AF_UNIX
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+"""
+
 TIMER = """[Unit]
 Description=mintbot Demo: check the demo agent every two minutes
 
@@ -154,12 +183,18 @@ class Lifecycle:
         return True
 
     def install_units(self) -> None:
+        (self.systemd_dir / PAGES).write_text(PAGE_UNIT.format(launcher=shlex.quote(str(self.launcher))))
         (self.systemd_dir / f"{UNIT}.service").write_text(
             SERVICE.format(launcher=shlex.quote(str(self.launcher))))
         (self.systemd_dir / f"{UNIT}.timer").write_text(TIMER)
         self.sh("systemctl", "daemon-reload")
 
     def switch(self, on: bool) -> None:
+        if on:
+            self.sh("systemctl", "enable", PAGES)
+            self.sh("systemctl", "restart", PAGES)  # upgrades replace an already-running process
+        else:
+            self.sh("systemctl", "disable", "--now", PAGES)
         self.select_plugin(on)
         self.sh("systemctl", "enable" if on else "disable", "--now", f"{UNIT}.timer")
 
@@ -178,6 +213,8 @@ class Lifecycle:
         if self.env.get("AXP_ENABLED", "1") == "1":
             self.switch(True)
             self.schedule_gateway_restart()
+        else:
+            self.sh("systemctl", "disable", "--now", PAGES)
         print("mintbot Demo installed. In ~20 s the agent restarts once to load the demo plugin.")
 
     upgrade = install
@@ -200,6 +237,8 @@ class Lifecycle:
             gateway = DEFAULTS["gateway_unit"]
         # The timer goes first: the watchdog would put the plugin back.
         self.sh("systemctl", "disable", "--now", f"{UNIT}.timer", check=False)
+        self.sh("systemctl", "disable", "--now", PAGES, check=False)
+        (self.systemd_dir / PAGES).unlink(missing_ok=True)
         for suffix in ("service", "timer"):
             path = self.systemd_dir / f"{UNIT}.{suffix}"
             if path.exists():
@@ -232,6 +271,8 @@ class Lifecycle:
         timer = self.sh("systemctl", "is-active", "--quiet", f"{UNIT}.timer", check=False)
         if enabled and timer.returncode != 0:
             problems.append("the watchdog timer is not running")
+        if enabled and self.sh("systemctl", "is-active", "--quiet", PAGES, check=False).returncode:
+            problems.append("the public page renderer is not running")
         if problems:
             raise RuntimeError("; ".join(problems))
         print("mintbot Demo is healthy")

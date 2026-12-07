@@ -76,9 +76,16 @@ def test_welcome_fits_the_host_limits():
         values = [entry[key] for entry in [welcome, *welcome["localized"].values()]]
         assert all(value.strip() for value in values)
         assert len(set(values)) == len(locales), f"Repeated {key}: untranslated fallback?"
-    for entry in [welcome, *welcome["localized"].values()]:
-        body = entry["body"]
-        assert all(word in body.casefold() for word in ("root", "api", "telegram", "/join", "mintbot.ai"))
+    assert welcome["localized"]["et"]["title"] == "Tere tulemast mintbot demo agenti proovima"
+    address = "agent1234@mintbot.ai"
+    for locale, entry in {"en": welcome, **welcome["localized"]}.items():
+        paragraphs = entry["body"].split("\n\n")
+        assert address in paragraphs[0] and entry["body"].count(address) == 1, locale
+        warnings = "\n".join(paragraphs[1:-1]).casefold()
+        assert all(word in warnings for word in ("root", "api")), locale
+        assert not any(word in entry["body"].casefold() for word in ("telegram", "/join")), locale
+        assert re.search(r"(?<![\w@./-])mintbot\.ai(?![\w/-])", paragraphs[-1]), locale
+        assert len(paragraphs[-1]) <= 120, locale
     for texts in [welcome, *welcome["localized"].values()]:
         assert set(texts) >= {"title", "body", "button"}
         assert len(texts["title"]) <= 80 and len(texts["body"]) <= 2000
