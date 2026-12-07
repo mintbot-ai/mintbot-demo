@@ -175,9 +175,10 @@ class Lifecycle:
         self.install_config()
         self.install_plugin()
         self.install_units()
-        # The agent is working right now (it is running this install), so its
-        # settings as they stand are the ones worth going back to.
-        Watchdog(self.state, self.hermes, load(self.state)).pin()
+        # Only the initial install or an explicit operator pin sets the baseline.
+        watchdog = Watchdog(self.state, self.hermes, load(self.state))
+        if not watchdog.pinned.exists():
+            watchdog.pin()
         if self.env.get("AXP_ENABLED", "1") == "1":
             self.switch(True)
             self.schedule_gateway_restart()

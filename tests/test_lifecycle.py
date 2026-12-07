@@ -67,6 +67,16 @@ def test_upgrade_keeps_the_operators_config(life):
     assert json.loads((tmp / "state" / "config.json").read_text()) == {"min_free_mb": 7}
 
 
+def test_upgrade_preserves_the_known_good_snapshot(life):
+    lc, _, tmp = life
+    settings = tmp / "hermes" / "config.yaml"
+    settings.write_text("model: good\n")
+    lc.install()
+    settings.write_text("unverified change\n")
+    lc.upgrade()
+    assert (lc.state / "pinned" / "0-config.yaml").read_text() == "model: good\n"
+
+
 def test_install_pins_the_working_settings(life):
     lc, _, tmp = life
     settings = tmp / "hermes" / "config.yaml"
