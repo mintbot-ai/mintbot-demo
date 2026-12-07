@@ -31,11 +31,6 @@
         "summary": "Starts the agent when it is stopped, restarts it when it stops answering, puts its pinned settings back when restarts do not help, and frees disk space when the disk is nearly full."
       }
     ],
-    "settings_section": {
-      "title": "mintbot Demo",
-      "summary": "Panel · Telegram · mintbot.ai",
-      "icon": "chat"
-    },
     "welcome": {
       "title": "Try the mintbot demo agent",
       "body": "This AI agent has its own server. Ask it to research a topic, write code, build a website, automate a task or use the terminal.\n\nBefore you start:\n- Every demo visitor is a co-user of this same agent and server, with root rights. The panel shows your chats only to you, but the file system is shared, so other visitors can see your sessions and what you do here.\n- So do not share anything private here: no passwords, card numbers, API keys or personal data.\n- Nothing here is guaranteed to stay: another visitor can change or delete it.\n- No mischief: no spam, no attacks on other systems, no illegal content, and do not break the demo for others.\n\nWant a private agent? Order one at mintbot.ai.",

@@ -5,7 +5,7 @@ from pathlib import Path
 
 def test_welcome_action_labels_and_settings():
     provides = json.loads((Path(__file__).resolve().parents[1] / 'agent-extension.json').read_text())['provides']
-    assert provides['settings_section']['title'] == 'mintbot Demo'
+    assert 'settings_section' not in provides
     welcome = provides['welcome']
     texts = {'en': welcome, **welcome['localized']}
     assert set(texts) == set('bn da de en es et fa fi fr hi hu id ja lv nl ru sv tl tr uk zh'.split())
