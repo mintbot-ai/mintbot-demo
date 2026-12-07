@@ -11,8 +11,31 @@ def test_welcome_action_labels_and_settings():
     assert set(texts) == set('bn da de en es et fa fi fr hi hu id ja lv nl ru sv tl tr uk zh'.split())
     for key in ('button', 'telegram_button', 'order_button'):
         labels = [locale[key] for locale in texts.values()]
-        assert len(set(labels)) == len(texts)
+        # Dutch reads "Open in Telegram" exactly as English does.
+        assert len(set(labels)) == len(texts) - (key == 'telegram_button')
         assert all(label.strip() and len(label) <= 40 and '<' not in label for label in labels)
-    assert texts['et']['button'] == 'Vestle siin paneelis'
-    assert texts['en']['button'] == 'Chat here in the panel'
+    assert texts['et']['button'] == 'Vestle brauseris'
+    assert texts['en']['button'] == 'Chat in your browser'
     assert texts['et']['order_button'] == 'Telli privaatne agent'
+
+
+def test_the_panel_dialog_is_described_by_the_package():
+    """The host draws a welcome with a ``lead`` in its short form and knows no
+    package by name: the heading, the task to try, the shared-machine notice
+    and the rules are this manifest's, in every panel language. The limits
+    are the host's (axp_host_extras._WELCOME_TEXTS)."""
+    welcome = json.loads((Path(__file__).resolve().parents[1] / 'agent-extension.json').read_text())['provides']['welcome']
+    texts = {'en': welcome, **welcome['localized']}
+    limits = {'kicker': 80, 'lead': 80, 'summary': 600, 'notice_title': 80, 'notice_body': 600,
+              'notice_more_label': 40, 'notice_more': 600}
+    for field, limit in limits.items():
+        values = [locale[field] for locale in texts.values()]
+        assert all(v.strip() and len(v) <= limit and '\n' not in v and '<' not in v for v in values), field
+        if field != 'kicker':  # the brand reads the same in several languages
+            assert len(set(values)) == len(texts), field
+    assert texts['en']['lead'] == 'Give the agent a task'
+    assert texts['et']['lead'] == 'Anna agendile ülesanne'
+    assert texts['en']['notice_title'] == 'This demo is shared'
+    # The long body, the title and the e-mail line stay: the join page reads them.
+    for locale in texts.values():
+        assert locale['title'] and locale['body'] and '{agent_email}' in locale['intro_with_email']

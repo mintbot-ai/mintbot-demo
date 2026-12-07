@@ -25,7 +25,11 @@ itself. Nothing is reset between visitors.
   shows how many people joined and how many messages the agent got (hour,
   day, week, per day). Counts only: no names, addresses or conversations.
 - **Welcome screen with the warning.** `provides.welcome` (audience
-  `co-users`) introduces the demo agent and, when available, its current host-provided email address in all 21 panel languages. Visitors can try the
+  `co-users`) introduces the demo agent and, when available, its current host-provided email address in all 21 panel languages. The join page
+  reads its `title`, `body` and `intro_with_email`; the panel's first-run
+  dialog is the short form the same manifest describes (`kicker`, `lead`,
+  `summary`, the `notice_*` fields and the two button labels), so the host
+  panel holds no demo copy or layout of its own. Visitors can try the
   agent, but every visitor is a co-user of this one agent
   and server with root rights. The panel shows a visitor only their own
   chats, yet the file system is shared, so other visitors can see their

@@ -7,6 +7,8 @@ agent's regular panel stylesheet (`/assets/css/base.css`, light theme); the pack
 own `join.css` and `statistics.css` are layout only and define no palette. Join also
 uses the panel's logo, flag SVGs and language registry; the signed installed record supplies plain-text
 welcome fields. `body` is complete localized copy without an address, including on an older host.
+The same manifest describes the panel's first-run dialog (`kicker`, `lead`, `summary`, `notice_*`,
+`button`, `telegram_button`): the host draws that short form for any package and names none.
 When the host supplies `agent_email` from `mail_store.address()`, `intro_with_email`
 replaces the first paragraph; its single `{agent_email}` becomes a mailto link.
 Missing or unsafe addresses leave the ordinary body intact. No mailbox messages
