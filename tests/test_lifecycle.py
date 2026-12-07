@@ -52,7 +52,7 @@ def test_install_lays_everything_down(life):
     assert (tmp / "systemd" / "mintbot-demo-watch.service").read_text().rstrip().endswith("mintbot-demo watch")
     assert (tmp / "systemd" / "mintbot-demo-watch.timer").exists()
     assert (tmp / "state" / "pinned" / "index.json").exists()
-    assert any(c[-3:] == ["plugins", "enable", PLUGIN] for c in runner.calls)
+    assert any(c[-2:] == [str(lc.hermes), "enable"] for c in runner.calls)
     assert ["systemctl", "enable", "--now", "mintbot-demo-watch.timer"] in runner.calls
     assert any(c[0] == "systemd-run" and c[-1] == "restart-gateway" for c in runner.calls)
     # Never the gateway itself from inside the hook.
@@ -99,7 +99,7 @@ def test_a_deleted_plugin_is_put_back_from_the_installed_copy(life):
     installed.source = tmp / "prefix" / "lib"
     assert installed.repair_plugin() is True
     assert (plugin / OWNER).exists() and (plugin / "guard.py").exists()
-    assert runner.calls[-1][-3:] == ["plugins", "enable", PLUGIN]
+    assert runner.calls[-1][-2:] == [str(lc.hermes), "enable"]
 
 
 def test_install_refuses_an_unrelated_plugin(life):
@@ -128,6 +128,18 @@ def test_disabled_install_switches_nothing_on(life):
     lc.env["AXP_ENABLED"] = "0"
     lc.install()
     assert not any("enable" in c for c in runner.calls)
+
+
+def test_plugin_selection_never_invokes_a_package_launcher(life):
+    lc, runner, _ = life
+    lc.enable()
+    lc.disable()
+    shutil.rmtree(lc.plugin_dir, ignore_errors=True)
+    lc.repair_plugin()
+    lc.uninstall()
+    external = [c for c in runner.calls if c[0] not in ('systemctl', 'systemd-run')]
+    assert [c[0] for c in external] == ['/opt/mintbot-agent/local-api/venv/bin/python3'] * 4
+    assert [c[-1] for c in external] == ['enable', 'disable', 'enable', 'disable']
 
 
 def test_uninstall_removes_and_purges(life):

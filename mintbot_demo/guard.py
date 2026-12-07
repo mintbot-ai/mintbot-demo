@@ -40,22 +40,23 @@ NOTE = ("[mintbot demo] This agent is a public demo machine: anyone may join it 
 class Guard:
     def __init__(self, state_dir: Path):
         self.state_dir = Path(state_dir)
-        self._cached: tuple[float | None, dict] | None = None
+        self._cached: tuple[tuple[int, int, int] | None, dict] | None = None
 
     def config(self) -> dict:
         path = self.state_dir / "config.json"
         try:
-            mtime = path.stat().st_mtime
+            stat = path.stat()
+            stamp = (stat.st_ino, stat.st_mtime_ns, stat.st_size)
         except OSError:
-            mtime = None
-        if self._cached and self._cached[0] == mtime:
+            stamp = None
+        if self._cached and self._cached[0] == stamp:
             return self._cached[1]
         try:
             config = load(self.state_dir)
         except ConfigError:
             _log.warning("mintbot-demo: config.json is unusable; using the defaults", exc_info=True)
             config = dict(DEFAULTS)
-        self._cached = (mtime, config)
+        self._cached = (stamp, config)
         return config
 
     def before_tool(self, *, tool_name="", **_):

@@ -76,14 +76,10 @@ class Lifecycle:
     def sh(self, *args: str, check=True):
         return self.run(list(args), check=check, timeout=120)
 
-    def hermes_cli(self) -> str:
-        for candidate in (self.hermes / "hermes-agent" / "venv" / "bin" / "hermes",):
-            if candidate.exists():
-                return str(candidate)
-        found = shutil.which("hermes")
-        if not found:
-            raise RuntimeError("the hermes CLI was not found; cannot switch the demo plugin on or off")
-        return found
+    def select_plugin(self, on: bool) -> None:
+        python = Path('/opt/mintbot-agent/local-api/venv/bin/python3')
+        helper = self.source / 'mintbot_demo' / 'plugin_selection.py'
+        self.sh(str(python), '-I', str(helper), str(self.hermes), 'enable' if on else 'disable')
 
     def require_vps(self) -> None:
         if self.euid != 0:
@@ -154,7 +150,7 @@ class Lifecycle:
         if (self.plugin_dir / OWNER).exists():
             return False
         self.install_plugin()
-        self.sh(self.hermes_cli(), "plugins", "enable", PLUGIN)
+        self.select_plugin(True)
         return True
 
     def install_units(self) -> None:
@@ -164,7 +160,7 @@ class Lifecycle:
         self.sh("systemctl", "daemon-reload")
 
     def switch(self, on: bool) -> None:
-        self.sh(self.hermes_cli(), "plugins", "enable" if on else "disable", PLUGIN)
+        self.select_plugin(on)
         self.sh("systemctl", "enable" if on else "disable", "--now", f"{UNIT}.timer")
 
     # -- hooks ------------------------------------------------------------
@@ -210,7 +206,7 @@ class Lifecycle:
                 path.unlink()
         self.sh("systemctl", "daemon-reload", check=False)
         if self.plugin_dir.exists() and (self.plugin_dir / OWNER).exists():
-            self.sh(self.hermes_cli(), "plugins", "disable", PLUGIN, check=False)
+            self.select_plugin(False)
             shutil.rmtree(self.plugin_dir)
         if not self.env.get("AXP_HOST") and self.prefix.exists():
             shutil.rmtree(self.prefix)  # a host owns and removes its prefix itself
