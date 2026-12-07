@@ -25,8 +25,7 @@ itself. Nothing is reset between visitors.
   shows how many people joined and how many messages the agent got (hour,
   day, week, per day). Counts only: no names, addresses or conversations.
 - **Welcome screen with the warning.** `provides.welcome` (audience
-  `co-users`) introduces the demo agent and its email address,
-  `agent1234@mintbot.ai`, in all 21 panel languages. Visitors can try the
+  `co-users`) introduces the demo agent and, when available, its current host-provided email address in all 21 panel languages. Visitors can try the
   agent, but every visitor is a co-user of this one agent
   and server with root rights. The panel shows a visitor only their own
   chats, yet the file system is shared, so other visitors can see their

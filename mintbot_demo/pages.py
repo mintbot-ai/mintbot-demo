@@ -85,6 +85,14 @@ def join(payload):
     direction = ' dir="rtl"' if languages[lang].get("rtl") else ''
     picker = _picker(languages, lang, payload["picker_label"])
     body = _plain(texts.get("body") or "")
+    address = payload.get('agent_email')
+    intro = texts.get('intro_with_email') or ''
+    if (isinstance(address, str) and re.fullmatch(r'[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+', address)
+            and intro.count('{agent_email}') == 1):
+        before, after = intro.split('{agent_email}')
+        link = f'<a dir="ltr" href="mailto:{address}">{address}</a>'
+        body = '<p>' + html.escape(before) + link + html.escape(after) + '</p>' + _plain(
+            (texts.get('body') or '').partition('\n\n')[2])
     domain = 'mintbot.dev' if host == 'agent8215.mintbot.dev' else 'mintbot.ai'
     marketing = f'https://{domain}/' + ('' if lang == 'en' else lang + '/')
     back = strings['join.back'].format(domain=domain)

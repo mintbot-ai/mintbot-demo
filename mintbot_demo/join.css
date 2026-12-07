@@ -23,6 +23,7 @@ nav a[aria-current]::after { content: '✓'; margin-left: auto; color: var(--acc
 a:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 article { padding-block: clamp(1.5rem, 5vw, 2.75rem); overflow-wrap: anywhere; }
 h1 { margin: 0 0 1.1rem; font-size: clamp(1.8rem, 4vw, 2.65rem); line-height: 1.14; letter-spacing: -.025em; text-wrap: balance; }
+article a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
 article > :last-child { margin-bottom: 0; }
 p, ul { margin: 0 0 1em; }
 ul { padding-inline-start: 1.4rem; } li + li { margin-top: .35rem; } li::marker { color: var(--accent); }

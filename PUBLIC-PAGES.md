@@ -4,7 +4,11 @@ The AXP archive contains the renderer, the private statistics/watchdog projectio
 layout styles and the direct-visit link and join-state notices for every panel locale. Nothing is
 fetched from another site. Join uses the agent's regular panel stylesheet, logo,
 flag SVGs and language registry; the signed installed record supplies plain-text
-welcome fields. Only the standalone first-party site name becomes a link in this public body.
+welcome fields. `body` is complete localized copy without an address, including on an older host.
+When the host supplies `agent_email` from `mail_store.address()`, `intro_with_email`
+replaces the first paragraph; its single `{agent_email}` becomes a mailto link.
+Missing or unsafe addresses leave the ordinary body intact. No mailbox messages
+or credentials are requested or passed. The only other prose link is mintbot.ai.
 Direct GET visitors return to the marketing site in their selected language;
 this page has no invitation form.
 

@@ -21,7 +21,12 @@ def test_all_locales_render_safe_text_and_one_private_site_link():
         payload = dict(name='A&B', host='demo.invalid', notice='', languages=langs,
                        texts=text, lang=code, picker_label='Language')
         page = pages.join(payload)
-        assert 'agent1234@mintbot.ai' in page and 'mailto:' not in page
+        assert 'agent1234@mintbot.ai' not in page and 'mailto:' not in page
+        for address in ('agent8215@mintbot.dev', 'agent1234@mintbot.ai'):
+            rendered = pages.join({**payload, 'agent_email': address})
+            assert f'href="mailto:{address}"' in rendered and '{agent_email}' not in rendered
+            assert text['intro_with_email'].split('{agent_email}')[0] in rendered
+        assert pages.join({**payload, 'agent_email':'x@y.test?bcc=other'}) == page
         assert page.count('href="https://mintbot.ai"') == 1, code
         marketing = 'https://mintbot.ai/' + ('' if code == 'en' else code + '/')
         assert page.count('hreflang=') == 21 and '<form' not in page

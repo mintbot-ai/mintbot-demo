@@ -80,7 +80,8 @@ def test_welcome_fits_the_host_limits():
     address = "agent1234@mintbot.ai"
     for locale, entry in {"en": welcome, **welcome["localized"]}.items():
         paragraphs = entry["body"].split("\n\n")
-        assert address in paragraphs[0] and entry["body"].count(address) == 1, locale
+        assert address not in str(entry) and "{agent_email}" not in entry["body"], locale
+        assert entry["intro_with_email"].count("{agent_email}") == 1, locale
         warnings = "\n".join(paragraphs[1:-1]).casefold()
         assert all(word in warnings for word in ("root", "api")), locale
         assert not any(word in entry["body"].casefold() for word in ("telegram", "/join")), locale
