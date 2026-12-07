@@ -69,7 +69,16 @@ def test_welcome_fits_the_host_limits():
     welcome = json.loads((ROOT / "agent-extension.json").read_text())["provides"]["welcome"]
     assert welcome["audience"] == "co-users"
     assert welcome["actions"] == ["telegram"]
-    assert {"et", "ru", "de"} <= set(welcome["localized"])
+    # Snapshot of mintbot_languages.SUPPORTED_LANGS; English uses the base fields.
+    locales = set("id da de et en es fa tl fr lv hu nl fi sv tr ru uk hi bn zh ja".split())
+    assert set(welcome["localized"]) == locales - {"en"}
+    for key in ("title", "button", "body"):
+        values = [entry[key] for entry in [welcome, *welcome["localized"].values()]]
+        assert all(value.strip() for value in values)
+        assert len(set(values)) == len(locales), f"Repeated {key}: untranslated fallback?"
+    for entry in [welcome, *welcome["localized"].values()]:
+        body = entry["body"]
+        assert all(word in body.casefold() for word in ("root", "api", "telegram", "/join", "mintbot.ai"))
     for texts in [welcome, *welcome["localized"].values()]:
         assert set(texts) >= {"title", "body", "button"}
         assert len(texts["title"]) <= 80 and len(texts["body"]) <= 2000
