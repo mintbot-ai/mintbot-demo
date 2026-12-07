@@ -28,7 +28,5 @@ p, ul { margin: 0 0 1em; }
 ul { padding-inline-start: 1.4rem; } li + li { margin-top: .35rem; } li::marker { color: var(--accent); }
 footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .8rem; padding-block: 1.25rem; border-top: 1px solid var(--border2); }
 footer p { margin: 0; }
-.availability { color: var(--muted); font-size: .875rem; }
-.availability::before { content: ''; display: inline-block; width: .55rem; height: .55rem; margin-inline-end: .5rem; border-radius: 50%; background: var(--led-on); }
 .notice { border-inline-start: .22rem solid var(--accent); padding-inline-start: .8rem; }
-@media (max-width: 28rem) { header { gap: .5rem; } summary { gap: .3rem; padding-inline: .5rem; } footer form, button { width: 100%; } }
+@media (max-width: 28rem) { header { gap: .5rem; } summary { gap: .3rem; padding-inline: .5rem; } footer a { width: 100%; text-align: center; } }

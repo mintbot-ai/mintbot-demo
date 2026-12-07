@@ -23,7 +23,9 @@ def test_all_locales_render_safe_text_and_one_private_site_link():
         page = pages.join(payload)
         assert 'agent1234@mintbot.ai' in page and 'mailto:' not in page
         assert page.count('href="https://mintbot.ai"') == 1, code
-        assert page.count('hreflang=') == 21 and f'action="/join?lang={code}"' in page
+        marketing = 'https://mintbot.ai/' + ('' if code == 'en' else code + '/')
+        assert page.count('hreflang=') == 21 and '<form' not in page
+        assert f'href="{marketing}"' in page and text['button'] not in page
         for state in ('closed', 'busy', 'full'):
             closed = pages.join({**payload, 'notice': state})
             assert CHROME[code]['join.' + state] in closed and '<form ' not in closed

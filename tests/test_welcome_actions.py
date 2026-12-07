@@ -13,4 +13,6 @@ def test_welcome_action_labels_and_settings():
         labels = [locale[key] for locale in texts.values()]
         assert len(set(labels)) == len(texts)
         assert all(label.strip() and len(label) <= 40 and '<' not in label for label in labels)
+    assert texts['et']['button'] == 'Vestle siin paneelis'
+    assert texts['en']['button'] == 'Chat here in the panel'
     assert texts['et']['order_button'] == 'Telli privaatne agent'

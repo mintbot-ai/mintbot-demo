@@ -1,10 +1,12 @@
 # The public pages
 
 The AXP archive contains the renderer, the private statistics/watchdog projection,
-layout styles and the five join-state strings for every panel locale. Nothing is
+layout styles and the direct-visit link and join-state notices for every panel locale. Nothing is
 fetched from another site. Join uses the agent's regular panel stylesheet, logo,
 flag SVGs and language registry; the signed installed record supplies plain-text
-welcome fields. Only the standalone first-party site name becomes a link.
+welcome fields. Only the standalone first-party site name becomes a link in this public body.
+Direct GET visitors return to the marketing site in their selected language;
+this page has no invitation form.
 
 Install and upgrade place `mintbot-demo-pages.service` beside the watchdog. It
 listens only on `/run/mintbot-demo-pages/renderer.sock` (root-private directory),
@@ -32,5 +34,5 @@ With both checkouts available, build the test artifact into the host worktree's
 `bash developer_tools/run_tests.sh mintbot_tests/agent/test_demo_package_browser.py`
 from the host checkout. Remove the two disposable inputs afterward. The sandbox
 runs a renderer from that artifact on a temporary Unix socket, drives the actual
-host routes and checks desktop, mobile, RTL, flag selection, safe links, form
+host routes and checks desktop, mobile, RTL, flag selection, safe links, marketing return
 locale, health, statistics history and disabled state without contacting a VPS.

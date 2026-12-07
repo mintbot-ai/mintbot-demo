@@ -1,149 +1,128 @@
 {
   "bn": {
-    "join.open": "দর্শনার্থীদের জন্য উন্মুক্ত",
     "join.closed": "এই এজেন্ট এখন নতুন দর্শনার্থী নিচ্ছে না।",
     "join.full": "সব আসন পূর্ণ। অনুগ্রহ করে পরে আবার চেষ্টা করুন।",
     "join.busy": "একসঙ্গে অনেকেই যোগ দিচ্ছেন। অনুগ্রহ করে কয়েক মিনিট পরে আবার চেষ্টা করুন।",
-    "join.button": "যোগ দিন"
+    "join.back": "{domain}-এ ফিরে যান"
   },
   "da": {
-    "join.open": "Åben for besøgende",
     "join.closed": "Denne agent tager ikke imod nye besøgende lige nu.",
     "join.full": "Alle pladser er optaget. Prøv igen senere.",
     "join.busy": "For mange prøver at deltage på én gang. Prøv igen om et par minutter.",
-    "join.button": "Deltag"
+    "join.back": "Tilbage til {domain}"
   },
   "de": {
-    "join.open": "Für Besucher geöffnet",
     "join.closed": "Dieser Agent nimmt derzeit keine neuen Besucher auf.",
     "join.full": "Alle Plätze sind belegt. Bitte versuche es später erneut.",
     "join.busy": "Zu viele Personen treten gleichzeitig bei. Bitte versuche es in ein paar Minuten erneut.",
-    "join.button": "Beitreten"
+    "join.back": "Zurück zu {domain}"
   },
   "en": {
-    "join.open": "Open to visitors",
     "join.closed": "This agent is not taking new visitors right now.",
     "join.full": "Every place on this agent is taken right now. Please try again later.",
     "join.busy": "Too many people are joining at once. Please try again in a few minutes.",
-    "join.button": "Join"
+    "join.back": "Back to {domain}"
   },
   "es": {
-    "join.open": "Abierto a visitantes",
     "join.closed": "Este agente no acepta nuevos visitantes en este momento.",
     "join.full": "Todas las plazas están ocupadas. Vuelve a intentarlo más tarde.",
     "join.busy": "Hay demasiadas personas entrando a la vez. Vuelve a intentarlo en unos minutos.",
-    "join.button": "Entrar"
+    "join.back": "Volver a {domain}"
   },
   "et": {
-    "join.open": "Avatud külalistele",
     "join.closed": "See agent ei võta praegu uusi külalisi vastu.",
     "join.full": "Kõik kohad on praegu täis. Proovi hiljem uuesti.",
     "join.busy": "Praegu liitub korraga liiga palju inimesi. Proovi mõne minuti pärast uuesti.",
-    "join.button": "Liitu"
+    "join.back": "Tagasi {domain} lehele"
   },
   "fa": {
-    "join.open": "پذیرای بازدیدکنندگان",
     "join.closed": "این دستیار در حال حاضر بازدیدکنندهٔ جدید نمی‌پذیرد.",
     "join.full": "همهٔ ظرفیت تکمیل شده است. لطفاً بعداً دوباره تلاش کنید.",
     "join.busy": "تعداد افرادی که هم‌زمان وارد می‌شوند زیاد است. لطفاً چند دقیقهٔ دیگر دوباره تلاش کنید.",
-    "join.button": "پیوستن"
+    "join.back": "بازگشت به {domain}"
   },
   "fi": {
-    "join.open": "Avoinna vierailijoille",
     "join.closed": "Tämä agentti ei ota juuri nyt vastaan uusia vierailijoita.",
     "join.full": "Kaikki paikat ovat täynnä. Yritä myöhemmin uudelleen.",
     "join.busy": "Liian moni yrittää liittyä samaan aikaan. Yritä uudelleen muutaman minuutin kuluttua.",
-    "join.button": "Liity"
+    "join.back": "Takaisin {domain}-sivustolle"
   },
   "fr": {
-    "join.open": "Ouvert aux visiteurs",
     "join.closed": "Cet agent n’accepte pas de nouveaux visiteurs pour le moment.",
     "join.full": "Toutes les places sont prises. Réessayez plus tard.",
     "join.busy": "Trop de personnes essaient de rejoindre l’agent en même temps. Réessayez dans quelques minutes.",
-    "join.button": "Rejoindre"
+    "join.back": "Retour sur {domain}"
   },
   "hi": {
-    "join.open": "आगंतुकों का स्वागत है",
     "join.closed": "यह एजेंट अभी नए आगंतुकों को स्वीकार नहीं कर रहा है।",
     "join.full": "अभी सभी स्थान भरे हुए हैं। कृपया बाद में फिर कोशिश करें।",
     "join.busy": "एक साथ बहुत से लोग जुड़ रहे हैं। कृपया कुछ मिनट बाद फिर कोशिश करें।",
-    "join.button": "जुड़ें"
+    "join.back": "{domain} पर वापस जाएँ"
   },
   "hu": {
-    "join.open": "Látogatókat fogad",
     "join.closed": "Ez az ügynök jelenleg nem fogad új látogatókat.",
     "join.full": "Minden hely foglalt. Próbáld újra később.",
     "join.busy": "Túl sokan csatlakoznak egyszerre. Próbáld újra néhány perc múlva.",
-    "join.button": "Csatlakozás"
+    "join.back": "Vissza a {domain} oldalra"
   },
   "id": {
-    "join.open": "Terbuka untuk pengunjung",
     "join.closed": "Agen ini sedang tidak menerima pengunjung baru.",
     "join.full": "Semua tempat sudah terisi. Silakan coba lagi nanti.",
     "join.busy": "Terlalu banyak orang bergabung sekaligus. Coba lagi dalam beberapa menit.",
-    "join.button": "Gabung"
+    "join.back": "Kembali ke {domain}"
   },
   "ja": {
-    "join.open": "参加受付中",
     "join.closed": "このエージェントは現在、新しい参加者を受け付けていません。",
     "join.full": "現在満員です。しばらくしてからもう一度お試しください。",
     "join.busy": "参加が集中しています。数分後にもう一度お試しください。",
-    "join.button": "参加する"
+    "join.back": "{domain} に戻る"
   },
   "lv": {
-    "join.open": "Atvērts apmeklētājiem",
     "join.closed": "Šis aģents pašlaik nepieņem jaunus apmeklētājus.",
     "join.full": "Visas vietas ir aizņemtas. Lūdzu, mēģiniet vēlāk.",
     "join.busy": "Pārāk daudz cilvēku mēģina pievienoties vienlaikus. Mēģiniet vēlreiz pēc dažām minūtēm.",
-    "join.button": "Pievienoties"
+    "join.back": "Atgriezties vietnē {domain}"
   },
   "nl": {
-    "join.open": "Open voor bezoekers",
     "join.closed": "Deze agent neemt op dit moment geen nieuwe bezoekers aan.",
     "join.full": "Alle plaatsen zijn bezet. Probeer het later opnieuw.",
     "join.busy": "Te veel mensen melden zich tegelijk aan. Probeer het over een paar minuten opnieuw.",
-    "join.button": "Deelnemen"
+    "join.back": "Terug naar {domain}"
   },
   "ru": {
-    "join.open": "Открыто для посетителей",
     "join.closed": "Сейчас этот агент не принимает новых посетителей.",
     "join.full": "Все места заняты. Попробуйте позже.",
     "join.busy": "Слишком много людей пытаются присоединиться одновременно. Попробуйте через несколько минут.",
-    "join.button": "Присоединиться"
+    "join.back": "Вернуться на {domain}"
   },
   "sv": {
-    "join.open": "Öppet för besökare",
     "join.closed": "Den här agenten tar inte emot nya besökare just nu.",
     "join.full": "Alla platser är upptagna. Försök igen senare.",
     "join.busy": "För många försöker gå med samtidigt. Försök igen om några minuter.",
-    "join.button": "Gå med"
+    "join.back": "Tillbaka till {domain}"
   },
   "tl": {
-    "join.open": "Bukas sa mga bisita",
     "join.closed": "Hindi tumatanggap ng mga bagong bisita ang agent na ito sa ngayon.",
     "join.full": "Puno na ang lahat ng puwesto. Subukan ulit mamaya.",
     "join.busy": "Napakaraming sabay-sabay na sumasali. Subukan ulit pagkalipas ng ilang minuto.",
-    "join.button": "Sumali"
+    "join.back": "Bumalik sa {domain}"
   },
   "tr": {
-    "join.open": "Ziyaretçilere açık",
     "join.closed": "Bu ajan şu anda yeni ziyaretçi kabul etmiyor.",
     "join.full": "Tüm yerler dolu. Lütfen daha sonra tekrar deneyin.",
     "join.busy": "Aynı anda çok fazla kişi katılmaya çalışıyor. Lütfen birkaç dakika sonra tekrar deneyin.",
-    "join.button": "Katıl"
+    "join.back": "{domain}’a dön"
   },
   "uk": {
-    "join.open": "Відкрито для відвідувачів",
     "join.closed": "Зараз цей агент не приймає нових відвідувачів.",
     "join.full": "Усі місця зайняті. Спробуйте пізніше.",
     "join.busy": "Забагато людей намагаються приєднатися одночасно. Спробуйте ще раз за кілька хвилин.",
-    "join.button": "Приєднатися"
+    "join.back": "Повернутися на {domain}"
   },
   "zh": {
-    "join.open": "开放访问",
     "join.closed": "此智能体暂时不接受新访客。",
     "join.full": "当前名额已满，请稍后再试。",
     "join.busy": "同时加入的人数过多，请过几分钟再试。",
-    "join.button": "加入"
+    "join.back": "返回 {domain}"
   }
 }

@@ -85,13 +85,11 @@ def join(payload):
     direction = ' dir="rtl"' if languages[lang].get("rtl") else ''
     picker = _picker(languages, lang, payload["picker_label"])
     body = _plain(texts.get("body") or "")
-    if notice:
-        action = f'<p class="notice" role="status">{html.escape(strings["join." + notice])}</p>'
-    else:
-        button = texts.get("button") or strings["join.button"]
-        action = (f'<p class="availability">{html.escape(strings.get("join.open", "Open to visitors"))}</p>'
-                  f'<form method="post" action="{JOIN_PATH}?lang={lang}">'
-                  f'<button class="btn-primary" type="submit">{html.escape(button)}</button></form>')
+    domain = 'mintbot.dev' if host == 'agent8215.mintbot.dev' else 'mintbot.ai'
+    marketing = f'https://{domain}/' + ('' if lang == 'en' else lang + '/')
+    back = strings['join.back'].format(domain=domain)
+    action = f'<p class="notice" role="status">{html.escape(strings["join." + notice])}</p>' if notice else ''
+    action += f'<a class="btn-primary" href="{marketing}">{html.escape(back)}</a>'
     return (
         f'<!doctype html><html lang="{lang}"{direction} data-theme="light"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
