@@ -3,8 +3,15 @@
 The AXP archive contains the renderer, the private statistics/watchdog projection,
 layout styles and the direct-visit link and join-state notices for every panel locale. Nothing is
 fetched from another site. Both pages take their colors, type and radii from the
-agent's regular panel stylesheet (`/assets/css/base.css`, light theme); the package's
-own `join.css` and `statistics.css` are layout only and define no palette. Join also
+agent's regular panel stylesheet (`/assets/css/base.css`, light theme); `join.css` is
+layout only. The statistics page also has a dark theme and a switch for it, with no
+script (the host's CSP forbids one): it follows the visitor's system until the links
+`#dark` / `#light` make an empty anchor the `:target`, so the choice stays in the
+address. base.css ties its light values to `data-theme="light"`, which CSS cannot
+change, so `statistics.css` repeats the panel tokens the page uses as `light-dark()`
+pairs (base.css's light value, then its dark one) and defines nothing else. A
+refresh would only move to the fragment and never reload, so the page has none; it
+says when its figures were taken. Join also
 uses the panel's logo, flag SVGs and language registry; the signed installed record supplies plain-text
 welcome fields. `body` is complete localized copy without an address, including on an older host.
 The same manifest describes the panel's first-run dialog (`kicker`, `lead`, `summary`, `notice_*`,

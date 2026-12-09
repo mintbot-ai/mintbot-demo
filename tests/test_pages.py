@@ -100,7 +100,7 @@ def test_watch_projection_does_not_read_history_or_expose_reports(tmp_path, monk
         return dict(hour=0,day=0,week=0,conversations_day=0,conversations_week=0,last_message_at=None, days={'2026-01-01':0})
     monkeypatch.setattr(pages, 'usage', usage)
     html = pages.statistics({**data, 'health_only':False})
-    assert '<details>' in html and '14 days (UTC)' in html and 'private-token' not in html
+    assert 'Last 14 days' in html and 'private-token' not in html
     if state == 'healthy':
         assert 'Restored settings' in html
     pages.statistics({**data, 'health_only':False})
@@ -122,11 +122,55 @@ def test_public_pages_take_their_look_from_the_panel_stylesheet(tmp_path, monkey
         # The panel's light theme, and its stylesheet ahead of the page's own layout.
         assert '<html lang="en" data-theme="light">' in page
         assert page.index('<link rel="stylesheet" href="/assets/css/base.css">') < page.index('<style>')
-    # The layout sheet names the panel's tokens and defines no palette of its own.
-    for sheet in ('statistics.css', 'join.css'):
-        css = pages.asset(sheet)
-        assert 'color-scheme' not in css and not re.search(r'(?<![\w-])--[\w-]+\s*:', css), sheet
-    assert not re.search(r'#[0-9a-fA-F]{3,8}\b', pages.asset('statistics.css'))
+        assert '<script' not in page
+    # The join sheet is layout only.
+    css = pages.asset('join.css')
+    assert 'color-scheme' not in css and not re.search(r'(?<![\w-])--[\w-]+\s*:', css)
+    # The figures repeat only panel tokens, each as a light/dark pair, and only
+    # where the browser can switch them; the rest of the sheet is layout.
+    css = pages.asset('statistics.css')
+    supported = css[css.index('@supports (color: light-dark(#000, #fff))'):css.index('html, body {')]
+    declared = re.findall(r'(?<![\w-])(--[\w-]+)\s*:([^;]*);', css)
+    assert declared and all(name in supported and 'light-dark(' in value for name, value in declared)
+    assert not re.search(r'#[0-9a-fA-F]{3,8}\b', css.replace(supported, ''))
+
+
+def _figures(tmp_path, monkeypatch, days=None, **visitors):
+    monkeypatch.setenv('AXP_STATE_DIR', str(tmp_path))
+    monkeypatch.setattr(pages, '_cached_usage', None)
+    monkeypatch.setattr(pages, 'usage', lambda now: dict(
+        hour=1, day=2, week=3, conversations_day=1, conversations_week=1,
+        last_message_at=now - 300, days=days or {'2026-01-01': 0}))
+    return pages.statistics(dict(
+        health_only=False, limit=200, sharing=True, answering=True, name='Demo', host='demo.invalid',
+        visitors=dict(joined=8, pending=0, joined_day=0, joined_week=0, telegram=0, **visitors)))
+
+
+def test_the_theme_switch_needs_no_script_and_keeps_the_figures_still(tmp_path, monkeypatch):
+    figures = _figures(tmp_path, monkeypatch)
+    # The chosen theme lives in the address's fragment: an empty anchor each,
+    # and the switch is two plain links to them.
+    assert '<i id="light" hidden></i><i id="dark" hidden></i>' in figures
+    assert 'href="#dark"' in figures and 'href="#light"' in figures
+    # A refresh would only move to the fragment and never reload, so there is none.
+    assert 'http-equiv="refresh"' not in figures and 'Reload the page' in figures
+    # The old watchdog box with its coloured edge is gone.
+    assert 'class="watch"' not in figures and 'border-inline-start' not in pages.asset('statistics.css')
+
+
+def test_messages_per_day_are_columns_against_the_busiest_day(tmp_path, monkeypatch):
+    figures = _figures(tmp_path, monkeypatch, days={
+        '2026-12-08': 40, '2026-12-06': 0, '2026-12-07': 1, '2026-12-09': 10})
+    columns = re.findall(r'<li tabindex="0" style="--h:(\d+)%">(.*?)</li>', figures)
+    # Oldest first; a quiet day keeps a sliver, an empty one draws nothing.
+    assert [height for height, _ in columns] == ['0', '2', '100', '25']
+    assert 'Tue 8 Dec: 40 messages' in columns[2][1] and 'Mon 7 Dec: 1 message<' in columns[1][1]
+    # Only the peak carries its number on the chart.
+    assert re.findall(r'<span class="cap" aria-hidden="true">(\d+)</span>', figures) == ['40']
+    assert 'Last 14 days · 6 Dec – 9 Dec, UTC' in figures
+    # Nobody wrote yet: zero columns, no peak, nothing divided by zero.
+    quiet = _figures(tmp_path, monkeypatch, days={'2026-12-09': 0})
+    assert 'class="cap"' not in quiet and '--h:0%' in quiet
 
 
 def test_statistics_list_the_panel_languages_the_host_counted(tmp_path, monkeypatch):
@@ -135,7 +179,7 @@ def test_statistics_list_the_panel_languages_the_host_counted(tmp_path, monkeypa
     monkeypatch.setattr(pages, 'usage', lambda now: dict(
         hour=0, day=0, week=0, conversations_day=0, conversations_week=0,
         last_message_at=None, days={'2026-01-01': 0}))
-    heading = 'Panel languages of people with access now'
+    heading = 'Panel languages'
 
     def page(**visitors):
         return pages.statistics(dict(
@@ -144,10 +188,10 @@ def test_statistics_list_the_panel_languages_the_host_counted(tmp_path, monkeypa
 
     figures = page(languages=[dict(name='English', count=6), dict(name='<Estonian>', count=3),
                               dict(name='Empty', count=0), dict(name='Text', count='2'), 'fr', dict(count=1)])
-    section = figures[figures.index(heading):figures.index('<details')]
+    section = figures[figures.index(heading):]
     # The host's order, each bar against the most used language; nothing malformed is drawn.
-    assert re.findall(r'<th scope="row">(.*?)</th><td><span class="bar" style="width:(\d+)%"></span></td>'
-                      r'<td class="n">(\d+)</td>', section) == [('English', '100', '6'), ('&lt;Estonian&gt;', '50', '3')]
+    assert re.findall(r'<li><span>(.*?)</span><span class="fill" style="--w:(\d+)%"></span>'
+                      r'<span class="n">(\d+)</span></li>', section) == [('English', '100', '6'), ('&lt;Estonian&gt;', '50', '3')]
     # An older host counts no languages, and a demo nobody joined has none.
     assert heading not in page() and heading not in page(languages=[])
 

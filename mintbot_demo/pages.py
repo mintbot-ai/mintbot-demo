@@ -163,7 +163,7 @@ def usage(db_path: Path | None = None, now: float | None = None) -> dict:
 def _ago(seconds: float) -> str:
     minutes = int(seconds // 60)
     if minutes < 1:
-        return "less than a minute ago"
+        return "Just now"
     if minutes < 60:
         return f"{minutes} min ago"
     if minutes < 48 * 60:
@@ -171,20 +171,47 @@ def _ago(seconds: float) -> str:
     return f"{minutes // 1440} days ago"
 
 
-def _table(rows) -> str:
-    return "<table>" + "".join(
-        f'<tr><th scope="row">{html.escape(label)}</th><td class="n">{html.escape(str(value))}</td></tr>'
-        for label, value in rows) + "</table>"
+def _utc(stamp: float, *, dated: bool = False) -> str:
+    moment = datetime.fromtimestamp(stamp, timezone.utc)
+    return (f"{_short_date(moment)}, " if dated else "") + f"{moment:%H:%M} UTC"
 
 
-def _bars(rows) -> str:
-    """Counts as rows with a bar each, the largest count filling the width."""
-    rows = list(rows)
-    most = max((count for _, count in rows), default=0) or 1
-    return "<table>" + "".join(
-        f'<tr><th scope="row">{html.escape(str(label))}</th>'
-        f'<td><span class="bar" style="width:{100 * count // most}%"></span></td>'
-        f'<td class="n">{count}</td></tr>' for label, count in rows) + "</table>"
+def _short_date(day) -> str:
+    return f"{day.day} {day:%b}"
+
+
+def _rows(rows) -> str:
+    """Label and figure pairs; a figure is safe HTML (escaped by the caller)."""
+    return '<dl class="rows">' + "".join(
+        f"<div><dt>{html.escape(label)}</dt><dd>{value}</dd></div>" for label, value in rows) + "</dl>"
+
+
+def _tile(label: str, value, note: str) -> str:
+    return (f'<div class="tile"><dt>{html.escape(label)}</dt>'
+            f'<dd>{html.escape(str(value))}<small>{html.escape(note)}</small></dd></div>')
+
+
+def _lamp(kind: str, text: str) -> str:
+    return f'<span class="lamp"><span class="led {kind}"></span>{html.escape(text)}</span>'
+
+
+def _days(days: dict) -> str:
+    """Messages per UTC day, oldest first, as columns against the busiest day."""
+    days = sorted(days.items())
+    most = max((count for _, count in days), default=0)
+    peak = next((day for day, count in days if most and count == most), None)
+    columns = []
+    for key, count in days:
+        day = datetime.strptime(key, "%Y-%m-%d")
+        # The smallest non-zero day still shows a sliver above the baseline.
+        height = max(2, 100 * count // most) if count else 0
+        unit = "message" if count == 1 else "messages"
+        cap = f'<span class="cap" aria-hidden="true">{count}</span>' if key == peak else ""
+        columns.append(
+            f'<li tabindex="0" style="--h:{height}%"><span class="plot"><span class="bar"></span>{cap}'
+            f'<span class="tip">{day:%a} {_short_date(day)}: {count} {unit}</span></span>'
+            f'<span class="day" aria-hidden="true">{day.day}</span></li>')
+    return '<ol class="days">' + "".join(columns) + "</ol>"
 
 
 def _languages(visitors) -> str:
@@ -195,8 +222,18 @@ def _languages(visitors) -> str:
             and type(row.get("count")) is int and row["count"] > 0]
     if not rows:
         return ""
-    return '<section class="bars"><h2>Panel languages of people with access now</h2>' + _bars(rows) + "</section>"
+    most = max(count for _, count in rows)
+    return ('<section class="card"><div class="head"><h2>Panel languages</h2>'
+            '<p>People with access now</p></div><ul class="share">' + "".join(
+                f'<li><span>{html.escape(name)}</span><span class="fill" style="--w:{100 * count // most}%"></span>'
+                f'<span class="n">{count}</span></li>' for name, count in rows) + "</ul></section>")
 
+
+_SUN = ('<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2'
+        'M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>')
+_MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'
+_WATCH = {"healthy": ("on", "Healthy"), "stale": ("warn", "Check overdue"),
+          "degraded": ("err", "Needs attention"), "unknown": ("", "Unknown")}
 
 _cached_usage = None
 
@@ -212,53 +249,64 @@ def statistics(data):
     now = time.time()
     if _cached_usage is None or now - _cached_usage[0] >= STATISTICS_TTL_S:
         _cached_usage = now, usage(now=now)
-    data['at'], messages = _cached_usage
+    at, messages = _cached_usage
     last = messages["last_message_at"]
-    state = ('<span class="up">answering</span>' if data["answering"]
-             else '<span class="down">not answering</span>')
-    body = f"<p>The agent is {state}."
-    if not data["sharing"]:
-        body += " It is not taking new visitors because sharing is turned off."
-    elif full:
-        body += " It is not taking new visitors because all places are occupied or reserved by pending invitations."
-    else:
-        body += " Sharing is open to new visitors."
-    def utc(stamp):
-        return datetime.fromtimestamp(stamp, timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    places = max(0, data["limit"] - visitors["joined"] - visitors["pending"])
+    name, host = html.escape(data['name']), html.escape(data['host'])
 
-    labels = {"healthy": "Healthy", "stale": "Check overdue", "degraded": "Needs attention", "unknown": "Unknown"}
-    body += f'</p><section class="watch"><h2>Watchdog · {labels[watch.state]}</h2>'
-    if watch.checked is None:
-        body += '<p>No valid check is available.</p>'
+    answering = ("on", "Answering") if data["answering"] else ("err", "Not answering")
+    if not data["sharing"]:
+        door = "Closed: sharing is turned off"
+    elif full:
+        door = "Closed: every place is taken or reserved"
     else:
-        body += f'<p>Last check: {utc(watch.checked)} · Failed checks in a row: {watch.strikes}</p>'
+        door = "Open"
+    lamp, verdict = _WATCH[watch.state]
+    health = [("New visitors", html.escape(door)), ("Watchdog", _lamp(lamp, verdict))]
+    if watch.checked is not None:
+        failed = f"{watch.strikes} failed in a row" if watch.strikes else "No failed checks"
+        health.append(("Last check", f'{_utc(watch.checked)}<small>{failed}</small>'))
         if watch.action_at:
-            body += f'<p>Last action: {watch.action} · {utc(watch.action_at)}</p>'
-    body += '</section><div class="grid"><section><h2>People</h2>' + _table((
-        ("Have access now", visitors["joined"]),
-        ("Joined in the last 24 hours", visitors["joined_day"]),
-        ("Joined in the last 7 days", visitors["joined_week"]),
-        ("Connected Telegram", visitors["telegram"]),
-        ("Places left", max(0, data["limit"] - visitors["joined"] - visitors["pending"])),
-    )) + "</section><section><h2>Messages to the agent</h2>" + _table((
-        ("Last hour", messages["hour"]),
-        ("Last 24 hours", messages["day"]),
-        ("Last 7 days", messages["week"]),
-        ("Conversations in the last 24 hours", messages["conversations_day"]),
-        ("Conversations in the last 7 days", messages["conversations_week"]),
-        ("Latest message", _ago(data["at"] - last) if last else "none yet"),
-    ))
-    body += "</section></div>" + _languages(visitors)
-    body += (f'<details><summary>Messages per day, last {HISTORY_DAYS} days (UTC)</summary>'
-             + _bars(messages["days"].items()) + "</details>")
-    body += ('<p class="host">Counts only: no names, addresses or conversations. '
-             f'Updated {_ago(time.time() - data["at"])}; refreshes every minute.</p>')
-    title = html.escape(data['name']) + ': usage'
-    host = html.escape(data['host'])
-    return ('<!doctype html><html lang="en" data-theme="light"><meta charset="utf-8">'
+            health.append(("Last action", f'{html.escape(watch.action)}<small>{_utc(watch.action_at, dated=True)}</small>'))
+
+    keys = sorted(messages["days"])
+    span = (f'{_short_date(datetime.strptime(keys[0], "%Y-%m-%d"))} – '
+            f'{_short_date(datetime.strptime(keys[-1], "%Y-%m-%d"))}, UTC') if keys else ""
+    unit = "conversation" if messages["conversations_week"] == 1 else "conversations"
+
+    body = (
+        '<header class="top"><img src="/assets/img/icon.svg" alt="" width="32" height="32">'
+        f'<div class="who"><strong dir="auto">{name}</strong><small>{host}</small></div>'
+        f'<span class="state" title="{answering[1]}"><span class="led {answering[0]}"></span>'
+        f'<span class="label">{answering[1]}</span></span>'
+        f'<a class="theme to-dark" href="#dark" title="Dark theme" aria-label="Dark theme">{_MOON}</a>'
+        f'<a class="theme to-light" href="#light" title="Light theme" aria-label="Light theme">{_SUN}</a></header>'
+        '<div class="intro"><h1>Usage</h1>'
+        '<p>How much this agent is used. Counts only: no names, addresses or conversations.</p></div>'
+        '<dl class="tiles">'
+        + _tile("People with access", visitors["joined"], f'{places} of {data["limit"]} places left')
+        + _tile("Messages · 24 h", messages["day"], f'{messages["hour"]} in the last hour')
+        + _tile("Conversations · 24 h", messages["conversations_day"],
+                f'{messages["conversations_week"]} in the last 7 days')
+        + _tile("Latest message", _ago(at - last) if last else "None yet",
+                _utc(last, dated=True) if last else "Nobody has written yet")
+        + '</dl><div class="board"><div class="column"><section class="card"><div class="head"><h2>Messages per day</h2>'
+        f'<p>{messages["week"]} in the last 7 days · {messages["conversations_week"]} {unit}</p></div>'
+        + _days(messages["days"]) + f'<p class="axis">Last {HISTORY_DAYS} days · {span}</p></section>'
+        + _languages(visitors)
+        + '</div><div class="column"><section class="card"><h2>Health</h2>' + _rows(health)
+        + '</section><section class="card"><h2>People</h2>' + _rows((
+            ("Joined in the last 24 hours", visitors["joined_day"]),
+            ("Joined in the last 7 days", visitors["joined_week"]),
+            ("Connected Telegram", visitors["telegram"]),
+            ("Places left", places),
+        )) + '</section></div></div>'
+        + f'<footer>Updated {_utc(at)}. Reload the page for newer figures.</footer>')
+    return ('<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
-            '<meta http-equiv="refresh" content="60"><meta name="robots" content="noindex">'
-            f'<title>{title}</title><link rel="icon" href="/assets/img/icon.svg">'
+            '<meta name="robots" content="noindex">'
+            f'<title>{name}: usage</title><link rel="icon" href="/assets/img/icon.svg">'
             '<link rel="stylesheet" href="/assets/css/base.css">'
-            f'<style>{asset("statistics.css")}</style><main><p class="host">{host}</p>'
-            f'<h1>{title}</h1>{body}</main></html>')
+            f'<style>{asset("statistics.css")}</style></head><body>'
+            '<i id="light" hidden></i><i id="dark" hidden></i>'
+            f'<main>{body}</main></body></html>')

@@ -1,19 +1,148 @@
-/* Layout only: colors, type and radii come from the panel's base.css. */
+/* The public figures, drawn like the agent panel: its base.css supplies type,
+   links and the light palette; this sheet adds the layout and the dark/light
+   switch.
+
+   The page runs no script (the host's CSP forbids it), so the switch is CSS:
+   the links #light and #dark make an empty anchor the :target, and the page
+   follows the visitor's system until one is chosen. base.css ties its light
+   values to data-theme="light", an attribute CSS cannot change, so the panel
+   tokens this page uses are repeated here as light-dark() pairs: the left
+   value is base.css's light theme, the right one its dark theme. Keep them
+   in step with the panel. A browser without light-dark() keeps the panel's
+   light theme and shows no switch. */
+.theme { display: none; }
+@supports (color: light-dark(#000, #fff)) {
+  :root[data-theme] {
+    color-scheme: light dark;
+    --bg:              light-dark(#fcfcfd, #141615);
+    --card:            light-dark(#ffffff, #1b1e1d);
+    --border:          light-dark(#11182714, #ecedeb14);
+    --border2:         light-dark(#11182726, #ecedeb24);
+    --accent:          light-dark(#2563eb, #4fd1a5);
+    --chart-1:         light-dark(#2563eb, #2fa37c);
+    --text:            light-dark(#111827, #ecedeb);
+    --muted:           light-dark(#4b5563, #9a9f9c);
+    --muted2:          light-dark(#6b7280, #6e7370);
+    --surface-hover:   light-dark(#eef0f3, rgba(236, 237, 235, .05));
+    --btn-ghost-hover: light-dark(#f0f1f3, rgba(236, 237, 235, .07));
+    --focus-outline:   light-dark(#2563eb73, #4fd1a573);
+    --shadow-dropdown: 0 1px 2px light-dark(rgba(17, 24, 39, .06), rgba(0, 0, 0, .35)),
+                       0 10px 30px light-dark(rgba(17, 24, 39, .12), rgba(0, 0, 0, .45));
+  }
+  :root[data-theme]:has(#light:target) { color-scheme: light; }
+  :root[data-theme]:has(#dark:target) { color-scheme: dark; }
+
+  /* The switch offers the other theme: a moon on light, a sun on dark. */
+  .theme { display: inline-grid; }
+  .to-light { display: none; }
+  @media (prefers-color-scheme: dark) {
+    .to-dark { display: none; }
+    .to-light { display: inline-grid; }
+  }
+  :root:has(#light:target) .to-light, :root:has(#dark:target) .to-dark { display: none; }
+  :root:has(#light:target) .to-dark, :root:has(#dark:target) .to-light { display: inline-grid; }
+}
+
 html, body { height: auto; overflow: visible; }
-body { display: block; min-height: 100vh; line-height: 1.45; }
-main { max-width: 62rem; margin: auto; padding: clamp(1rem, 3.5vh, 2.5rem) clamp(.9rem, 3vw, 2rem); overflow-wrap: anywhere; }
-h1 { margin: .2rem 0 .4rem; font-size: clamp(1.6rem, 3.2vw, 2.25rem); line-height: 1.15; letter-spacing: -.02em; }
-h2 { margin: 0 0 .45rem; font-size: 1.08rem; } p { margin: .25rem 0 .75rem; }
-.host { color: var(--muted); font-size: .875rem; }
-/* Green means success only, as in the panel; the accent stays for chrome. */
-.up { color: var(--success-status); font-weight: 650; } .down { color: var(--err); font-weight: 650; }
-.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin-block: .8rem; }
-section, details { background: var(--card); border: 1px solid var(--border2); border-radius: var(--radius); padding: .8rem 1rem; }
-.watch { border-inline-start: .2rem solid var(--accent); } .watch p { margin: .15rem 0; }
-table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; } th, td { padding: .36rem 0; border-top: 1px solid var(--border); }
-th { font-weight: normal; text-align: start; } td.n { text-align: end; padding-inline-start: .6rem; font-weight: 600; }
-summary { cursor: pointer; font-weight: 600; padding-block: .25rem; } summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.bars, details { margin-bottom: .65rem; } details table { margin-top: .6rem; }
-.bars th, details th { width: 10rem; } .bars .n, details .n { width: 4rem; }
-.bar { background: var(--chart-1); display: block; height: .45rem; border-radius: .25rem; }
-@media (max-width: 42rem) { .grid { grid-template-columns: 1fr; } }
+body { display: block; min-height: 100vh; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+main { max-width: 68rem; margin: 0 auto; padding: 1.25rem clamp(1rem, 4vw, 2rem) 2rem; overflow-wrap: anywhere; }
+
+/* Top bar: whose figures, the agent's state and the switch. */
+.top { display: flex; align-items: center; gap: .75rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); }
+.top img { flex: none; }
+.who { display: grid; min-width: 0; margin-inline-end: auto; line-height: 1.3; }
+.who strong { font-weight: 600; }
+.who small { color: var(--muted2); font-size: .8rem; }
+.state { display: inline-flex; align-items: center; gap: .5rem; height: 34px; padding: 0 .85rem;
+  border: 1px solid var(--border2); border-radius: 999px; font-size: .8rem; font-weight: 600; white-space: nowrap; }
+.theme { place-items: center; width: 34px; height: 34px; border-radius: 8px; color: var(--muted); }
+.theme:hover { background: var(--btn-ghost-hover); color: var(--text); }
+.theme svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round; }
+.theme:focus-visible, .days li:focus-visible { outline: 2px solid var(--focus-outline); outline-offset: 2px; }
+
+/* A status lamp, as in the panel: the same LED colours in both themes. */
+.led { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--muted2); }
+.led.on { background: var(--led-on); box-shadow: 0 0 0 3px color-mix(in srgb, var(--led-on) 20%, transparent); }
+.led.warn { background: var(--led-warn); }
+.led.err { background: var(--led-err); }
+
+.intro { margin: 1.75rem 0 1.25rem; }
+h1 { font-size: 1.75rem; font-weight: 650; line-height: 1.2; letter-spacing: -.02em; }
+.intro p { margin-top: .35rem; color: var(--muted); }
+
+/* Sections are the panel's own .card (base.css). */
+.head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; }
+.card h2 { margin-bottom: 0; font-weight: 600; }
+.card .head p { color: var(--muted2); font-size: .8rem; }
+
+/* Four figures in one card: the 1px gap over a border-coloured card draws the
+   hairlines between them, however they wrap. */
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; overflow: hidden; margin-bottom: 1rem;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--border); }
+.tile { padding: 1rem 1.25rem 1.1rem; background: var(--card); }
+.tile dt { color: var(--muted); font-size: .8rem; }
+.tile dd { margin-top: .3rem; font-size: 1.9rem; font-weight: 600; line-height: 1.15; letter-spacing: -.02em; }
+.tile small { display: block; margin-top: .3rem; color: var(--muted2); font-size: .78rem; font-weight: 400; letter-spacing: 0; }
+
+/* Messages per day: one series of columns on a hairline baseline. Every
+   value is its column's tooltip (hover or keyboard focus), which a screen
+   reader reads as the column's text; only the peak is labelled. */
+.days { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); margin-top: 2.5rem; list-style: none; }
+.days li { position: relative; display: grid; border-radius: 6px; outline: none; }
+.plot { position: relative; display: flex; align-items: flex-end; justify-content: center; height: 7.5rem;
+  border-bottom: 1px solid var(--border2); border-radius: 6px 6px 0 0; }
+.days li:hover .plot, .days li:focus-visible .plot { background: var(--surface-hover); }
+.bar { width: min(24px, 62%); height: var(--h); background: var(--chart-1); border-radius: 4px 4px 0 0; }
+.cap, .tip { position: absolute; font-size: .75rem; white-space: nowrap; }
+.cap { bottom: calc(var(--h) + .3rem); color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+.tip { z-index: 1; bottom: calc(var(--h) + .5rem); padding: .3rem .55rem; border: 1px solid var(--border2);
+  border-radius: 6px; background: var(--card); box-shadow: var(--shadow-dropdown); color: var(--text);
+  opacity: 0; pointer-events: none; transition: opacity .12s; }
+.days li:hover .tip, .days li:focus-visible .tip { opacity: 1; }
+.days li:hover .cap, .days li:focus-visible .cap { visibility: hidden; }
+.days li:nth-child(-n+3) .tip { left: 0; }
+.days li:nth-last-child(-n+3) .tip { right: 0; }
+.card .axis { margin-top: .75rem; color: var(--muted2); font-size: .75rem; text-align: end; }
+.day { padding-top: .45rem; color: var(--muted2); font-size: .72rem; text-align: center; font-variant-numeric: tabular-nums; }
+
+/* Plain rows: a label and its figure, divided by hairlines. */
+/* Two columns on a wide screen, so the whole page fits one view: the chart
+   and the languages, then health and people. */
+.board { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 0 1rem; align-items: start; }
+.column { display: grid; }
+.column > .card:last-child { margin-bottom: 0; }
+.rows { margin-top: .5rem; }
+.rows div { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .6rem 0;
+  border-top: 1px solid var(--border); }
+.rows div:first-child { border-top: 0; }
+.rows dt { color: var(--muted); white-space: nowrap; }
+.rows dd { display: grid; justify-items: end; font-weight: 600; text-align: end; font-variant-numeric: tabular-nums; }
+.rows small { color: var(--muted2); font-size: .75rem; font-weight: 400; }
+.lamp { display: inline-flex; align-items: center; gap: .5rem; }
+
+/* Languages: thin bars, square at their start, against the most used. */
+.share { margin-top: .75rem; list-style: none; }
+.share li { display: grid; grid-template-columns: minmax(6rem, 11rem) 1fr 3rem; align-items: center; gap: 1rem; padding: .4rem 0; }
+.share .fill { display: block; width: var(--w); min-width: 2px; height: 6px; background: var(--chart-1); border-radius: 0 4px 4px 0; }
+.share .n { text-align: end; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+footer { margin-top: 1.5rem; color: var(--muted2); font-size: .8rem; }
+
+@media (max-width: 60rem) {
+  .board { grid-template-columns: minmax(0, 1fr); }
+  .column > .card:last-child { margin-bottom: 1rem; }
+  .board > .column:last-child > .card:last-child { margin-bottom: 0; }
+}
+@media (max-width: 46rem) {
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .share li { grid-template-columns: 6.5rem 1fr 2.5rem; gap: .75rem; }
+  .state { width: 34px; padding: 0; justify-content: center; }
+  .state .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .days li:nth-child(odd) .day { visibility: hidden; }
+}
+@media (max-width: 26rem) {
+  .tile { padding: .85rem 1rem .95rem; }
+  .tile dd { font-size: 1.6rem; }
+}
+@media (prefers-reduced-motion: reduce) { .tip { transition: none; } }
