@@ -13,6 +13,7 @@ section, details { background: var(--card); border: 1px solid var(--border2); bo
 table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; } th, td { padding: .36rem 0; border-top: 1px solid var(--border); }
 th { font-weight: normal; text-align: start; } td.n { text-align: end; padding-inline-start: .6rem; font-weight: 600; }
 summary { cursor: pointer; font-weight: 600; padding-block: .25rem; } summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-details { margin-bottom: .65rem; } details table { margin-top: .6rem; } details th { width: 8rem; } details .n { width: 4rem; }
+.bars, details { margin-bottom: .65rem; } details table { margin-top: .6rem; }
+.bars th, details th { width: 10rem; } .bars .n, details .n { width: 4rem; }
 .bar { background: var(--chart-1); display: block; height: .45rem; border-radius: .25rem; }
 @media (max-width: 42rem) { .grid { grid-template-columns: 1fr; } }

@@ -9,5 +9,7 @@
 - Open join and public usage figures, declared in the manifest
   (`management.join`, `management.statistics`) and served by the host at
   `/join` and `/statistics`.
+- The public figures list the panel languages of the people with access now,
+  when the host counts them.
 - Dropped before release: the snapshot and the idle/max reset. The demo is
   not reset between visitors.

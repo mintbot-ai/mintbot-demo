@@ -129,6 +129,29 @@ def test_public_pages_take_their_look_from_the_panel_stylesheet(tmp_path, monkey
     assert not re.search(r'#[0-9a-fA-F]{3,8}\b', pages.asset('statistics.css'))
 
 
+def test_statistics_list_the_panel_languages_the_host_counted(tmp_path, monkeypatch):
+    monkeypatch.setenv('AXP_STATE_DIR', str(tmp_path))
+    monkeypatch.setattr(pages, '_cached_usage', None)
+    monkeypatch.setattr(pages, 'usage', lambda now: dict(
+        hour=0, day=0, week=0, conversations_day=0, conversations_week=0,
+        last_message_at=None, days={'2026-01-01': 0}))
+    heading = 'Panel languages of people with access now'
+
+    def page(**visitors):
+        return pages.statistics(dict(
+            health_only=False, limit=200, sharing=True, answering=True, name='Demo', host='demo.invalid',
+            visitors=dict(joined=8, pending=0, joined_day=0, joined_week=0, telegram=0, **visitors)))
+
+    figures = page(languages=[dict(name='English', count=6), dict(name='<Estonian>', count=3),
+                              dict(name='Empty', count=0), dict(name='Text', count='2'), 'fr', dict(count=1)])
+    section = figures[figures.index(heading):figures.index('<details')]
+    # The host's order, each bar against the most used language; nothing malformed is drawn.
+    assert re.findall(r'<th scope="row">(.*?)</th><td><span class="bar" style="width:(\d+)%"></span></td>'
+                      r'<td class="n">(\d+)</td>', section) == [('English', '100', '6'), ('&lt;Estonian&gt;', '50', '3')]
+    # An older host counts no languages, and a demo nobody joined has none.
+    assert heading not in page() and heading not in page(languages=[])
+
+
 @pytest.mark.parametrize('raw', [b'{', b'[]', b'x' * 32769])
 def test_invalid_watch_is_unknown(tmp_path, raw):
     (tmp_path / 'watch.json').write_bytes(raw)

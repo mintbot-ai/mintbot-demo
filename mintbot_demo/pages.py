@@ -177,6 +177,27 @@ def _table(rows) -> str:
         for label, value in rows) + "</table>"
 
 
+def _bars(rows) -> str:
+    """Counts as rows with a bar each, the largest count filling the width."""
+    rows = list(rows)
+    most = max((count for _, count in rows), default=0) or 1
+    return "<table>" + "".join(
+        f'<tr><th scope="row">{html.escape(str(label))}</th>'
+        f'<td><span class="bar" style="width:{100 * count // most}%"></span></td>'
+        f'<td class="n">{count}</td></tr>' for label, count in rows) + "</table>"
+
+
+def _languages(visitors) -> str:
+    """The panel languages of the people with access, as the host counted and
+    named them. An older host sends none: the section is then left out."""
+    rows = [(row["name"], row["count"]) for row in visitors.get("languages") or ()
+            if isinstance(row, dict) and isinstance(row.get("name"), str)
+            and type(row.get("count")) is int and row["count"] > 0]
+    if not rows:
+        return ""
+    return '<section class="bars"><h2>Panel languages of people with access now</h2>' + _bars(rows) + "</section>"
+
+
 _cached_usage = None
 
 
@@ -227,10 +248,9 @@ def statistics(data):
         ("Conversations in the last 7 days", messages["conversations_week"]),
         ("Latest message", _ago(data["at"] - last) if last else "none yet"),
     ))
-    most = max(messages["days"].values()) or 1
-    body += f"</section></div><details><summary>Messages per day, last {HISTORY_DAYS} days (UTC)</summary><table>" + "".join(
-        f'<tr><th scope="row">{day}</th><td><span class="bar" style="width:{100 * count // most}%"></span></td>'
-        f'<td class="n">{count}</td></tr>' for day, count in messages["days"].items()) + "</table></details>"
+    body += "</section></div>" + _languages(visitors)
+    body += (f'<details><summary>Messages per day, last {HISTORY_DAYS} days (UTC)</summary>'
+             + _bars(messages["days"].items()) + "</details>")
     body += ('<p class="host">Counts only: no names, addresses or conversations. '
              f'Updated {_ago(time.time() - data["at"])}; refreshes every minute.</p>')
     title = html.escape(data['name']) + ': usage'

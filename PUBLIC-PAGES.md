@@ -22,7 +22,9 @@ with a read-only system, no Linux capabilities, a private network and only Unix
 sockets. It reads a capped watchdog record and message metadata (not message
 text); only counts, timestamps and allowlisted action categories are public.
 The host sends selected welcome fields, public labels and aggregate member
-counts, never the incoming HTTP request or credentials. All HTML is scriptless.
+counts, never the incoming HTTP request or credentials. Among the counts are the
+panel languages of the people with access now, by English name; a host that
+sends none gets the figures without that section. All HTML is scriptless.
 Only the host can issue an invitation, enforce sharing, capacity and rate limits,
 or access the panel session. Disable stops the renderer; uninstall removes it.
 
