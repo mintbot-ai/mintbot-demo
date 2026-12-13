@@ -32,6 +32,143 @@
       }
     ],
     "welcome": {
+      "layout": {
+        "version": 1,
+        "title": "kicker",
+        "header": {
+          "tag": "button",
+          "style": "display:flex; align-items:center; gap:6px; min-height:44px; margin:0; font-size:clamp(13px,3.7vw,14px); padding:2px 6px; white-space:normal; overflow-wrap:anywhere; text-align:start; max-width:55%; margin-inline-start:auto; border:1px solid var(--border); border-radius:10px",
+          "children": [
+            {
+              "tag": "flag",
+              "style": "border-radius:3px; flex:none"
+            },
+            {
+              "tag": "bdi",
+              "text": "$language"
+            },
+            {
+              "tag": "span",
+              "literal": "⌄"
+            }
+          ],
+          "action": "open",
+          "label": "language_label"
+        },
+        "body": {
+          "tag": "div",
+          "style": "line-height:1.5; overflow-wrap:anywhere; padding:4px",
+          "children": [
+            {
+              "tag": "h2",
+              "text": "lead",
+              "style": "font-size:clamp(1.75rem,4vw,2rem); line-height:1.13; letter-spacing:-.035em; margin:0 0 .75rem"
+            },
+            {
+              "tag": "p",
+              "text": "summary",
+              "style": "font-size:1rem; margin:0"
+            },
+            {
+              "tag": "aside",
+              "style": "margin-top:1.5rem; padding:1rem; border-radius:10px; background-color:var(--surface-hover); font-size:.875rem",
+              "children": [
+                {
+                  "tag": "strong",
+                  "text": "notice_title"
+                },
+                {
+                  "tag": "p",
+                  "text": "notice_body",
+                  "style": "margin:.25rem 0 0"
+                },
+                {
+                  "tag": "details",
+                  "style": "margin-top:.5rem; border:0; padding-top:0",
+                  "children": [
+                    {
+                      "tag": "summary",
+                      "text": "notice_more_label",
+                      "style": "text-decoration:underline; text-underline-offset:.2em"
+                    },
+                    {
+                      "tag": "p",
+                      "text": "notice_more",
+                      "style": "margin:.5rem 0 0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "style": "display:flex; flex-wrap:wrap; justify-content:center; gap:.6rem; margin:1.5rem auto 0; max-width:400px",
+              "children": [
+                {
+                  "tag": "button",
+                  "text": "button",
+                  "style": "margin:0; min-height:44px; padding:8px 14px; white-space:normal; max-width:100%; flex:1 1 155px",
+                  "action": "continue",
+                  "primary": true
+                },
+                {
+                  "tag": "button",
+                  "text": "telegram_button",
+                  "style": "margin:0; min-height:44px; padding:8px 14px; white-space:normal; max-width:100%; flex:1 1 155px",
+                  "action": "telegram"
+                }
+              ]
+            }
+          ]
+        },
+        "dialog": {
+          "tag": "dialog",
+          "style": "width:min(96vw,clamp(520px,calc(900px - 100dvh),680px)); max-width:96vw; max-height:98dvh; padding:4px; margin:auto; border-radius:16px; border:1px solid var(--border); background-color:var(--bg2); color:var(--text)",
+          "children": [
+            {
+              "tag": "div",
+              "style": "grid-column:1 / -1; display:flex; align-items:center; justify-content:space-between; padding-inline-start:10px; border-bottom:1px solid var(--border)",
+              "children": [
+                {
+                  "tag": "strong",
+                  "text": "language_label"
+                },
+                {
+                  "tag": "button",
+                  "style": "margin:0; padding:0; width:34px; min-height:34px; height:34px; font-size:1.2rem",
+                  "literal": "×",
+                  "action": "dismiss"
+                }
+              ]
+            },
+            {
+              "tag": "button",
+              "style": "display:flex; align-items:center; gap:6px; min-height:44px; margin:0; font-size:clamp(13px,3.7vw,14px); padding:2px 6px; white-space:normal; overflow-wrap:anywhere; text-align:start; justify-content:flex-start; color:var(--text)",
+              "children": [
+                {
+                  "tag": "flag",
+                  "style": "border-radius:3px; flex:none"
+                },
+                {
+                  "tag": "bdi",
+                  "text": "$language"
+                },
+                {
+                  "tag": "span",
+                  "style": "margin-inline-start:auto",
+                  "literal": "✓",
+                  "when": "selected"
+                }
+              ],
+              "repeat": "languages",
+              "action": "set-language",
+              "selectedStyle": "color:var(--accent); background-color:var(--surface-hover); font-weight:600"
+            }
+          ],
+          "label": "language_label",
+          "contentStyle": "display:grid; grid-template-columns:repeat(auto-fit,minmax(132px,1fr))"
+        }
+      },
       "title": "Try the mintbot demo agent",
       "body": "This AI agent has its own server. Ask it to research a topic, write code, build a website, automate a task or use the terminal.\n\nBefore you start:\n- Every demo visitor is a co-user of this same agent and server, with root rights. The panel shows your chats only to you, but the file system is shared, so other visitors can see your sessions and what you do here.\n- So do not share anything private here: no passwords, card numbers, API keys or personal data.\n- Nothing here is guaranteed to stay: another visitor can change or delete it.\n- No mischief: no spam, no attacks on other systems, no illegal content, and do not break the demo for others.\n\nWant a private agent? Order one at mintbot.ai.",
       "kicker": "mintbot demo",

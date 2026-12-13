@@ -2,6 +2,7 @@
 
 ## 0.1.2
 
+- Own the welcome layout, disclosure, responsive language grid and actions in the signed manifest.
 - Offer the panel language picker on arrival, with a label in every supported language. Older panels keep the original welcome.
 
 ## 0.1.0

@@ -41,3 +41,15 @@ def test_the_panel_dialog_is_described_by_the_package():
     # The long body, the title and the e-mail line stay: the join page reads them.
     for locale in texts.values():
         assert locale['title'] and locale['body'] and '{agent_email}' in locale['intro_with_email']
+
+
+def test_package_owns_the_welcome_layout_and_actions():
+    welcome = json.loads((Path(__file__).resolve().parents[1] / 'agent-extension.json').read_text())['provides']['welcome']
+    layout = welcome['layout']
+    assert layout['version'] == 1
+    assert layout['title'] == 'kicker'
+    assert layout['header']['action'] == 'open'
+    assert layout['dialog']['children'][-1]['repeat'] == 'languages'
+    assert layout['dialog']['children'][-1]['action'] == 'set-language'
+    assert [item['action'] for item in layout['body']['children'][-1]['children']] == ['continue', 'telegram']
+    assert all(welcome.get(key) for key in ('lead', 'summary', 'notice_body', 'notice_more'))
