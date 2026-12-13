@@ -14,6 +14,8 @@ def test_welcome_action_labels_and_settings():
         # Dutch reads "Open in Telegram" exactly as English does.
         assert len(set(labels)) == len(texts) - (key == 'telegram_button')
         assert all(label.strip() and len(label) <= 40 and '<' not in label for label in labels)
+    assert all(0 < len(locale['language_label'].strip()) <= 40 for locale in texts.values())
+    assert texts['et']['language_label'] == 'Keel'
     assert texts['et']['button'] == 'Vestle brauseris'
     assert texts['en']['button'] == 'Chat in your browser'
     assert texts['et']['order_button'] == 'Telli privaatne agent'

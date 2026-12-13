@@ -1,6 +1,10 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.2
+
+- Offer the panel language picker on arrival, with a label in every supported language. Older panels keep the original welcome.
+
+## 0.1.0
 
 - First version: an ordinary agent that anyone may join as a co-user. Tool
   guard and demo note hooks, welcome screen with the shared-server warning,
