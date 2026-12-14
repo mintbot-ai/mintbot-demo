@@ -57,6 +57,16 @@ def test_package_owns_the_welcome_layout_and_actions():
     assert (lead['text'], example['text']) == ('lead', 'summary')
     assert [button['action'] for button in actions['children']] == ['continue', 'telegram']
     assert actions['children'][0]['primary'] is True
+    assert 'border-bottom' not in actions['style']
+    header, option = layout['dialog']['children']
+    close = header['children'][-1]
+    assert close['action'] == 'dismiss'
+    for control in (trigger, close):
+        assert 'width:1.7rem' in control['style']
+        assert 'height:1.7rem' in control['style']
+        assert 'border-radius:8px' in control['style']
+        assert 'background-color' not in control['style']
+    assert option['action'] == 'set-language' and option['repeat'] == 'languages'
     title, warning, rules = notice['children']
     assert (title['text'], warning['text']) == ('notice_title', 'notice_body')
     assert rules['tag'] == 'details'
