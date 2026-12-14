@@ -48,8 +48,16 @@ def test_package_owns_the_welcome_layout_and_actions():
     layout = welcome['layout']
     assert layout['version'] == 1
     assert layout['title'] == 'kicker'
-    assert layout['header']['action'] == 'open'
     assert layout['dialog']['children'][-1]['repeat'] == 'languages'
     assert layout['dialog']['children'][-1]['action'] == 'set-language'
-    assert [item['action'] for item in layout['body']['children'][-1]['children']] == ['continue', 'telegram']
+    trigger = layout['header']
+    assert trigger['action'] == 'open' and trigger['label'] == 'language_label'
+    assert [child['tag'] for child in trigger['children']] == ['flag']
+    lead, example, actions, notice = layout['body']['children']
+    assert (lead['text'], example['text']) == ('lead', 'summary')
+    assert [button['action'] for button in actions['children']] == ['continue', 'telegram']
+    assert actions['children'][0]['primary'] is True
+    title, warning, rules = notice['children']
+    assert (title['text'], warning['text']) == ('notice_title', 'notice_body')
+    assert rules['tag'] == 'details'
     assert all(welcome.get(key) for key in ('lead', 'summary', 'notice_body', 'notice_more'))

@@ -37,19 +37,10 @@
         "title": "kicker",
         "header": {
           "tag": "button",
-          "style": "display:flex; align-items:center; gap:6px; min-height:44px; margin:0; font-size:clamp(13px,3.7vw,14px); padding:2px 6px; white-space:normal; overflow-wrap:anywhere; text-align:start; max-width:55%; margin-inline-start:auto; border:1px solid var(--border); border-radius:10px",
+          "style": "display:flex; align-items:center; justify-content:center; width:44px; height:44px; flex:none; margin:-15px 4px -3px; margin-inline-start:auto; padding:0; border:0; border-radius:10px",
           "children": [
             {
-              "tag": "flag",
-              "style": "border-radius:3px; flex:none"
-            },
-            {
-              "tag": "bdi",
-              "text": "$language"
-            },
-            {
-              "tag": "span",
-              "literal": "⌄"
+              "tag": "flag"
             }
           ],
           "action": "open",
@@ -57,21 +48,40 @@
         },
         "body": {
           "tag": "div",
-          "style": "line-height:1.5; overflow-wrap:anywhere; padding:4px",
+          "style": "line-height:1.5; overflow-wrap:anywhere; padding:8px clamp(4px,1vw,10px)",
           "children": [
             {
               "tag": "h2",
               "text": "lead",
-              "style": "font-size:clamp(1.75rem,4vw,2rem); line-height:1.13; letter-spacing:-.035em; margin:0 0 .75rem"
+              "style": "font-size:clamp(1.65rem,5vw,2rem); line-height:1.2; letter-spacing:-.04em; margin:0 0 .625rem"
             },
             {
               "tag": "p",
               "text": "summary",
-              "style": "font-size:1rem; margin:0"
+              "style": "font-size:1rem; color:var(--muted); margin:0"
+            },
+            {
+              "tag": "div",
+              "style": "display:flex; flex-wrap:wrap; gap:.75rem; margin:1.5rem 0 0; padding:0 0 1.5rem; border-bottom:1px solid var(--border)",
+              "children": [
+                {
+                  "tag": "button",
+                  "text": "button",
+                  "style": "margin:0; min-height:46px; padding:9px 12px; white-space:normal; max-width:100%; flex:1 1 175px; border-radius:10px",
+                  "action": "continue",
+                  "primary": true
+                },
+                {
+                  "tag": "button",
+                  "text": "telegram_button",
+                  "style": "margin:0; min-height:46px; padding:9px 12px; white-space:normal; max-width:100%; flex:1 1 175px; border-radius:10px; border:1px solid var(--border); color:var(--text)",
+                  "action": "telegram"
+                }
+              ]
             },
             {
               "tag": "aside",
-              "style": "margin-top:1.5rem; padding:1rem; border-radius:10px; background-color:var(--surface-hover); font-size:.875rem",
+              "style": "margin-top:1.125rem; font-size:.875rem",
               "children": [
                 {
                   "tag": "strong",
@@ -80,7 +90,7 @@
                 {
                   "tag": "p",
                   "text": "notice_body",
-                  "style": "margin:.25rem 0 0"
+                  "style": "margin:.25rem 0 0; color:var(--muted)"
                 },
                 {
                   "tag": "details",
@@ -89,7 +99,7 @@
                     {
                       "tag": "summary",
                       "text": "notice_more_label",
-                      "style": "text-decoration:underline; text-underline-offset:.2em"
+                      "style": "font-weight:550; color:var(--text)"
                     },
                     {
                       "tag": "p",
@@ -97,25 +107,6 @@
                       "style": "margin:.5rem 0 0"
                     }
                   ]
-                }
-              ]
-            },
-            {
-              "tag": "div",
-              "style": "display:flex; flex-wrap:wrap; justify-content:center; gap:.6rem; margin:1.5rem auto 0; max-width:400px",
-              "children": [
-                {
-                  "tag": "button",
-                  "text": "button",
-                  "style": "margin:0; min-height:44px; padding:8px 14px; white-space:normal; max-width:100%; flex:1 1 155px",
-                  "action": "continue",
-                  "primary": true
-                },
-                {
-                  "tag": "button",
-                  "text": "telegram_button",
-                  "style": "margin:0; min-height:44px; padding:8px 14px; white-space:normal; max-width:100%; flex:1 1 155px",
-                  "action": "telegram"
                 }
               ]
             }
