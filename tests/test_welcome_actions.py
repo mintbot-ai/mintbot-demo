@@ -48,8 +48,6 @@ def test_package_owns_the_welcome_layout_and_actions():
     layout = welcome['layout']
     assert layout['version'] == 1
     assert layout['title'] == 'kicker'
-    assert layout['dialog']['children'][-1]['repeat'] == 'languages'
-    assert layout['dialog']['children'][-1]['action'] == 'set-language'
     trigger = layout['header']
     assert trigger['action'] == 'open' and trigger['label'] == 'language_label'
     assert [child['tag'] for child in trigger['children']] == ['flag']
@@ -58,7 +56,15 @@ def test_package_owns_the_welcome_layout_and_actions():
     assert [button['action'] for button in actions['children']] == ['continue', 'telegram']
     assert actions['children'][0]['primary'] is True
     assert 'border-bottom' not in actions['style']
-    header, option = layout['dialog']['children']
+    dialog = layout['dialog']
+    assert dialog['frame'] == 'panel' and trigger['variant'] == 'icon'
+    header, grid = dialog['children']
+    assert header['fallbackOnly'] is True
+    # Only the language grid is inset; the header divider spans the dialog.
+    assert 'padding' not in dialog.get('contentStyle', '')
+    assert 'border-bottom:' in header['style'] and 'margin:' not in header['style']
+    assert 'padding:' in grid['style']
+    option, = grid['children']
     close = header['children'][-1]
     assert close['action'] == 'dismiss'
     for control in (trigger, close):

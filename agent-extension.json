@@ -44,7 +44,8 @@
             }
           ],
           "action": "open",
-          "label": "language_label"
+          "label": "language_label",
+          "variant": "icon"
         },
         "body": {
           "tag": "div",
@@ -118,7 +119,7 @@
           "children": [
             {
               "tag": "div",
-              "style": "grid-column:1 / -1; display:flex; align-items:center; justify-content:space-between; padding:clamp(6px,1.8dvh,10px) .1rem clamp(6px,1.8dvh,10px) .4rem; margin:0 0 clamp(0px,calc(2dvh - 8px),4px); font-size:.95rem; border-bottom:1px solid var(--outline-subtle)",
+              "style": "display:flex; align-items:center; justify-content:space-between; padding:clamp(6px,1.8dvh,10px) calc(clamp(6px,1.8vw,14px) + .1rem) clamp(6px,1.8dvh,10px) calc(clamp(6px,1.8vw,14px) + .4rem); font-size:.95rem; border-bottom:1px solid var(--outline-subtle)",
               "children": [
                 {
                   "tag": "strong",
@@ -130,34 +131,44 @@
                   "literal": "×",
                   "action": "dismiss"
                 }
-              ]
+              ],
+              "fallbackOnly": true
             },
             {
-              "tag": "button",
-              "style": "display:flex; align-items:center; gap:clamp(5px,1.5vw,9px); border-radius:8px; border:0; min-height:44px; margin:0; font-size:clamp(13px,3.7vw,14px); padding:2px clamp(4px,1.4vw,9px); white-space:normal; overflow-wrap:anywhere; text-align:start; justify-content:flex-start; color:var(--text)",
+              "tag": "div",
+              "style": "display:grid; grid-template-columns:repeat(auto-fit,minmax(128px,1fr)); gap:clamp(0px,calc(1dvh - 5.7px),2px) 2px; padding:clamp(0px,calc(2dvh - 8px),4px) clamp(6px,1.8vw,14px) clamp(4px,calc(3dvh - 9px),14px)",
               "children": [
                 {
-                  "tag": "flag",
-                  "style": "border-radius:3px; flex:none"
-                },
-                {
-                  "tag": "bdi",
-                  "text": "$language"
-                },
-                {
-                  "tag": "span",
-                  "style": "margin-inline-start:auto",
-                  "literal": "✓",
-                  "when": "selected"
+                  "tag": "button",
+                  "style": "display:flex; align-items:center; gap:clamp(5px,1.5vw,9px); border-radius:8px; border:0; min-height:clamp(38px,12.5dvh,44px); margin:0; font-size:clamp(13px,3.7vw,14px); padding:2px clamp(4px,1.4vw,9px); white-space:normal; overflow-wrap:anywhere; text-align:start; justify-content:flex-start; color:var(--text)",
+                  "children": [
+                    {
+                      "tag": "flag",
+                      "style": "border-radius:3px; flex:none"
+                    },
+                    {
+                      "tag": "bdi",
+                      "text": "$language"
+                    },
+                    {
+                      "tag": "span",
+                      "style": "margin-inline-start:auto",
+                      "literal": "✓",
+                      "when": "selected"
+                    }
+                  ],
+                  "repeat": "languages",
+                  "action": "set-language",
+                  "selectedStyle": "color:var(--accent); background-color:var(--surface-hover); font-weight:600"
                 }
-              ],
-              "repeat": "languages",
-              "action": "set-language",
-              "selectedStyle": "color:var(--accent); background-color:var(--surface-hover); font-weight:600"
+              ]
             }
           ],
           "label": "language_label",
-          "contentStyle": "display:grid; grid-template-columns:repeat(auto-fit,minmax(128px,1fr)); gap:clamp(0px,calc(1dvh - 5.7px),2px) 2px; padding:0 clamp(6px,1.8vw,14px) clamp(4px,calc(3dvh - 9px),14px)"
+          "frame": "panel",
+          "width": "min(96vw,clamp(520px,calc(900px - 100dvh),680px))",
+          "maxWidth": "96vw",
+          "maxHeight": "98dvh"
         }
       },
       "title": "Try the mintbot demo agent",
